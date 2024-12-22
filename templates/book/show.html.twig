@@ -1,46 +1,95 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Book{% endblock %}
+{% block title %}Détails du Livre - {{ book.Titre }}{% endblock %}
 
 {% block body %}
-    <h1>Book</h1>
+<div class="container mt-5">
+    <!-- Titre principal stylisé -->
+    <h1 class="text-center mb-4 text-uppercase fw-bold" style="letter-spacing: 2px; color: #4A90E2;">
+        <i class="bi bi-book"></i> Détails du Livre
+    </h1>
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ book.id }}</td>
-            </tr>
-            <tr>
-                <th>Titre</th>
-                <td>{{ book.Titre }}</td>
-            </tr>
-            <tr>
-                <th>Auteur</th>
-                <td>{{ book.auteur }}</td>
-            </tr>
-            <tr>
-                <th>Genre</th>
-                <td>{{ book.genre }}</td>
-            </tr>
-            <tr>
-                <th>DatePublication</th>
-                <td>{{ book.datePublication ? book.datePublication|date('Y-m-d') : '' }}</td>
-            </tr>
-            <tr>
-                <th>ISBN</th>
-                <td>{{ book.ISBN }}</td>
-            </tr>
-            <tr>
-                <th>NbExemplairesDispo</th>
-                <td>{{ book.NbExemplairesDispo }}</td>
-            </tr>
-        </tbody>
-    </table>
+    <!-- Table de détails stylisée -->
+    <div class="card shadow-lg rounded">
+        <div class="card-body">
+            <table class="table table-bordered align-middle">
+                <tbody>
+                    <tr>
+                        <th class="bg-primary text-white text-center">ID</th>
+                        <td class="text-center">{{ book.id }}</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-primary text-white text-center">Titre</th>
+                        <td class="text-center">{{ book.Titre }}</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-primary text-white text-center">Auteur</th>
+                        <td class="text-center">{{ book.auteur }}</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-primary text-white text-center">Genre</th>
+                        <td class="text-center">{{ book.genre }}</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-primary text-white text-center">Date de Publication</th>
+                        <td class="text-center">{{ book.datePublication ? book.datePublication|date('Y-m-d') : 'Non disponible' }}</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-primary text-white text-center">ISBN</th>
+                        <td class="text-center">{{ book.ISBN }}</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-primary text-white text-center">Nb Exemplaires Dispo</th>
+                        <td class="text-center">{{ book.NbExemplairesDispo }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-    <a href="{{ path('app_book_index') }}">back to list</a>
+    <!-- Boutons d'action -->
+    <div class="mt-4 d-flex justify-content-between">
+        <a class="btn btn-lg btn-outline-primary shadow-lg rounded-pill" href="{{ path('app_book_index') }}">
+            <i class="bi bi-arrow-left"></i> Retour à la liste
+        </a>
+        <a class="btn btn-lg btn-outline-warning shadow-lg rounded-pill" href="{{ path('app_book_edit', {'id': book.id}) }}">
+            <i class="bi bi-pencil-square"></i> Modifier
+        </a>
+        {{ include('book/_delete_form.html.twig', {
+            class: 'btn btn-lg btn-outline-danger shadow-lg rounded-pill'
+        }) }}
+    </div>
+</div>
+{% endblock %}
 
-    <a href="{{ path('app_book_edit', {'id': book.id}) }}">edit</a>
+{% block javascripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Animation GSAP pour le titre principal
+        gsap.from("h1", {
+            duration: 1.5,
+            opacity: 0,
+            y: -50,
+            ease: "power3.out",
+        });
 
-    {{ include('book/_delete_form.html.twig') }}
+        // Animation GSAP pour la carte de détails
+        gsap.from(".card", {
+            duration: 1.5,
+            opacity: 0,
+            scale: 0.9,
+            ease: "power3.out",
+        });
+
+        // Animation GSAP pour les boutons d'action
+        gsap.from(".btn", {
+            duration: 1.2,
+            opacity: 0,
+            scale: 0.8,
+            stagger: 0.2,
+            ease: "elastic.out(1, 0.5)",
+            delay: 0.5,
+        });
+    });
+</script>
 {% endblock %}
