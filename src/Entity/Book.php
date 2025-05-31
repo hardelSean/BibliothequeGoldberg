@@ -20,9 +20,6 @@ class Book
     #[ORM\Column(length: 255)]
     private ?string $auteur = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $genre = null;
-
     #[ORM\Column(type: Types::DATE_IMMUTABLE)]
     private ?\DateTimeImmutable $datePublication = null;
 
@@ -31,6 +28,10 @@ class Book
 
     #[ORM\Column]
     private ?int $NbExemplairesDispo = null;
+
+    #[ORM\ManyToOne(inversedBy: 'books')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Genre $genre = null;
 
     public function getId(): ?int
     {
@@ -57,18 +58,6 @@ class Book
     public function setAuteur(string $auteur): static
     {
         $this->auteur = $auteur;
-
-        return $this;
-    }
-
-    public function getGenre(): ?string
-    {
-        return $this->genre;
-    }
-
-    public function setGenre(string $genre): static
-    {
-        $this->genre = $genre;
 
         return $this;
     }
@@ -105,6 +94,18 @@ class Book
     public function setNbExemplairesDispo(int $NbExemplairesDispo): static
     {
         $this->NbExemplairesDispo = $NbExemplairesDispo;
+
+        return $this;
+    }
+
+    public function getGenre(): ?Genre
+    {
+        return $this->genre;
+    }
+
+    public function setGenre(?Genre $genre): static
+    {
+        $this->genre = $genre;
 
         return $this;
     }
