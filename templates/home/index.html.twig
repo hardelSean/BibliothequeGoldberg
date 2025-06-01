@@ -1,142 +1,173 @@
 {% extends 'base.html.twig' %}
-
 {% block title %}Accueil - Bibliothèque Goldberg{% endblock %}
 
-{% block stylesheets %}
-{{ parent() }}
-<style>
-    body {
-        background-color: #f4f6f8;
-        color: #333;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-    .hero {
-        background: linear-gradient(135deg, #4a90e2, #145ea8);
-        color: white;
-        padding: 80px 0;
-        text-align: center;
-        position: relative;
-        overflow: hidden;
-    }
-    .hero h1 {
-        font-size: 3rem;
-        margin-bottom: 20px;
-        font-weight: 700;
-    }
-    .hero p {
-        font-size: 1.3rem;
-        margin-bottom: 40px;
-        max-width: 600px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-    .btn-primary {
-        background-color: #ffd700;
-        color: #145ea8;
-        font-weight: 600;
-        padding: 12px 30px;
-        border-radius: 30px;
-        text-decoration: none;
-        transition: background-color 0.3s ease;
-    }
-    .btn-primary:hover {
-        background-color: #e6c200;
-        color: #0f477a;
-    }
-    .categories {
-        padding: 60px 20px;
-        max-width: 1100px;
-        margin: 0 auto;
-    }
-    .categories h2 {
-        text-align: center;
-        margin-bottom: 40px;
-        font-size: 2.2rem;
-        color: #145ea8;
-    }
-    .category-list {
-        display: flex;
-        justify-content: space-around;
-        flex-wrap: wrap;
-        gap: 20px;
-    }
-    .category-card {
-        background: white;
-        box-shadow: 0 4px 8px rgb(0 0 0 / 0.1);
-        border-radius: 12px;
-        width: 220px;
-        padding: 25px;
-        text-align: center;
-        cursor: pointer;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .category-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 12px 24px rgb(0 0 0 / 0.15);
-    }
-    .category-card h3 {
-        margin-bottom: 10px;
-        color: #145ea8;
-        font-size: 1.4rem;
-    }
-    .category-card p {
-        color: #666;
-        font-size: 1rem;
-    }
-    .info-section {
-        background-color: #145ea8;
-        color: white;
-        padding: 50px 20px;
-        text-align: center;
-    }
-    .info-section h2 {
-        margin-bottom: 25px;
-        font-size: 2rem;
-    }
-    .info-section p {
-        max-width: 700px;
-        margin: 0 auto;
-        font-size: 1.1rem;
-        line-height: 1.6;
-    }
-</style>
-{% endblock %}
-
 {% block body %}
-    <section class="hero">
-        <h1>Bienvenue à la Bibliothèque Goldberg</h1>
-        <p>Explorez des milliers de livres, découvrez des auteurs passionnants et participez à nos événements culturels. La connaissance n'a jamais été aussi accessible.</p>
+<body class="library-theme">
+    <section class="hero-header">
+        <h1>📚 Bienvenue à la Bibliothèque Goldberg</h1>
+        <p>Explorez des milliers de livres, découvrez des auteurs passionnants et participez à nos événements culturels</p>
         {% if not app.user %}
-            <a href="{{ path('app_register') }}" class="btn-primary">Créer un compte</a>
-            &nbsp;&nbsp;&nbsp;
-            <a href="{{ path('app_login') }}" class="btn-primary" style="background-color: white; color: #145ea8;">Se connecter</a>
+            <div class="hero-actions">
+                <a href="{{ path('app_register') }}" class="btn btn-library-primary btn-lg">
+                    ✨ Créer un compte
+                </a>
+                <a href="{{ path('app_login') }}" class="btn btn-outline-library btn-lg">
+                    🔑 Se connecter
+                </a>
+            </div>
         {% endif %}
     </section>
 
-    <section class="categories">
-        <h2>Nos principales catégories</h2>
-        <div class="category-list">
-            <div class="category-card">
-                <h3>Fiction</h3>
-                <p>Plongez dans plus de 2500 romans captivants.</p>
+    <div class="container py-4">
+        <!-- Stats de la bibliothèque -->
+        <div class="row stats-row">
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="stats-number">12,500+</div>
+                    <div class="stats-label">📖 Livres disponibles</div>
+                </div>
             </div>
-            <div class="category-card">
-                <h3>Sciences</h3>
-                <p>Explorez les découvertes scientifiques récentes.</p>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="stats-number">2,500+</div>
+                    <div class="stats-label">📚 Romans</div>
+                </div>
             </div>
-            <div class="category-card">
-                <h3>Histoire</h3>
-                <p>Voyagez à travers le temps avec nos livres d'histoire.</p>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="stats-number">900+</div>
+                    <div class="stats-label">🎨 Ouvrages d'art</div>
+                </div>
             </div>
-            <div class="category-card">
-                <h3>Arts</h3>
-                <p>Admirez la beauté avec plus de 900 ouvrages d'art.</p>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="stats-number">1,200+</div>
+                    <div class="stats-label">👥 Adhérents actifs</div>
+                </div>
             </div>
         </div>
-    </section>
 
-    <section class="info-section">
-        <h2>Pourquoi choisir la Bibliothèque Goldberg ?</h2>
-        <p>Nous proposons une expérience utilisateur unique avec des milliers de livres, des événements culturels réguliers, et une communauté passionnée. Connectez-vous pour emprunter vos livres favoris et participer à nos clubs de lecture.</p>
-    </section>
+        <!-- Section Catégories -->
+        <div class="categories-section">
+            <h2 class="section-title">📋 Nos principales catégories</h2>
+            
+            <div class="table-responsive">
+                <div class="categories-grid">
+                    <div class="category-card-modern">
+                        <div class="category-header">
+                            <span class="category-icon">📖</span>
+                            <h3>Fiction</h3>
+                        </div>
+                        <p>Plongez dans plus de 2500 romans captivants, des classiques aux nouveautés.</p>
+                        <div class="category-actions">
+                            <a href="#" class="btn btn-sm btn-library-primary">
+                                👁️ Explorer
+                            </a>
+                            <span class="category-count">2,500+ livres</span>
+                        </div>
+                    </div>
+
+                    <div class="category-card-modern">
+                        <div class="category-header">
+                            <span class="category-icon">🔬</span>
+                            <h3>Sciences</h3>
+                        </div>
+                        <p>Explorez les découvertes scientifiques récentes et les grands mystères de l'univers.</p>
+                        <div class="category-actions">
+                            <a href="#" class="btn btn-sm btn-library-primary">
+                                👁️ Explorer
+                            </a>
+                            <span class="category-count">1,800+ livres</span>
+                        </div>
+                    </div>
+
+                    <div class="category-card-modern">
+                        <div class="category-header">
+                            <span class="category-icon">🏛️</span>
+                            <h3>Histoire</h3>
+                        </div>
+                        <p>Voyagez à travers le temps avec nos livres d'histoire, de l'Antiquité à nos jours.</p>
+                        <div class="category-actions">
+                            <a href="#" class="btn btn-sm btn-library-primary">
+                                👁️ Explorer
+                            </a>
+                            <span class="category-count">1,200+ livres</span>
+                        </div>
+                    </div>
+
+                    <div class="category-card-modern">
+                        <div class="category-header">
+                            <span class="category-icon">🎨</span>
+                            <h3>Arts</h3>
+                        </div>
+                        <p>Admirez la beauté avec plus de 900 ouvrages d'art, photographie et créativité.</p>
+                        <div class="category-actions">
+                            <a href="#" class="btn btn-sm btn-library-primary">
+                                👁️ Explorer
+                            </a>
+                            <span class="category-count">900+ livres</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Avantages -->
+        <div class="info-section">
+            <h2 class="section-title">⚡ Pourquoi choisir la Bibliothèque Goldberg ?</h2>
+            
+            <div class="avantages-grid">
+                <div class="avantage-card">
+                    <div class="avantage-icon">📚</div>
+                    <h4>Collection exceptionnelle</h4>
+                    <p>Plus de 12,500 ouvrages dans tous les domaines, constamment enrichie.</p>
+                </div>
+
+                <div class="avantage-card">
+                    <div class="avantage-icon">🎭</div>
+                    <h4>Événements culturels</h4>
+                    <p>Rencontres d'auteurs, clubs de lecture et ateliers créatifs réguliers.</p>
+                </div>
+
+                <div class="avantage-card">
+                    <div class="avantage-icon">💫</div>
+                    <h4>Expérience personnalisée</h4>
+                    <p>Favoris, recommandations et suivi de vos emprunts en temps réel.</p>
+                </div>
+
+                <div class="avantage-card">
+                    <div class="avantage-icon">👥</div>
+                    <h4>Communauté passionnée</h4>
+                    <p>Échangez avec d'autres lecteurs et découvrez de nouveaux horizons.</p>
+                </div>
+            </div>
+
+            {% if not app.user %}
+                <div class="cta-section">
+                    <h3>Prêt à commencer votre aventure littéraire ?</h3>
+                    <div class="cta-buttons">
+                        <a href="{{ path('app_register') }}" class="btn btn-library-primary btn-lg">
+                            🚀 Créer mon compte
+                        </a>
+                        <a href="{{ path('app_login') }}" class="btn btn-outline-library btn-lg">
+                            🔐 J'ai déjà un compte
+                        </a>
+                    </div>
+                </div>
+            {% else %}
+                <div class="cta-section">
+                    <h3>Bon retour {{ app.user.firstName }} !</h3>
+                    <div class="cta-buttons">
+                        <a href="{{ path('app_adherent_dashboard') }}" class="btn btn-library-primary btn-lg">
+                            🔍 Explorer le catalogue
+                        </a>
+                        <a href="{{ path('app_adherent_emprunts') }}" class="btn btn-outline-library btn-lg">
+                            📋 Mes emprunts
+                        </a>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
 {% endblock %}
