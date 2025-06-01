@@ -7,6 +7,7 @@ use App\Form\BookType;
 use App\Repository\BookRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -78,4 +79,26 @@ final class BookController extends AbstractController
 
         return $this->redirectToRoute('app_book_index', [], Response::HTTP_SEE_OTHER);
     }
+
+    #[Route('/book/{id}/favori', name: 'book_toggle_favori')]
+    public function toggleFavori(Book $book, EntityManagerInterface $em, Security $security, Request $request): Response
+    {
+        /** @var \App\Entity\User $user */
+        $user = $security->getUser();
+
+        if (!$user) {
+            throw $this->createAccessDeniedException();
+        }
+
+        if ($user->getFavoris()->contains($book)) {
+            $user->removeFavori($book);
+        } else {
+            $user->addFavori($book);
+        }
+
+        $em->flush();
+
+        return $this->redirect($request->headers->get('referer') ?? $this->generateUrl('adherent_favoris'));
+    }
+
 }

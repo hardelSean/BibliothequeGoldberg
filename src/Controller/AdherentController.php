@@ -2,10 +2,12 @@
 
 namespace App\Controller;
 
+use App\Entity\User;
 use App\Repository\BookRepository;
 use App\Repository\GenreRepository;
 use App\Repository\EmpruntRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\HttpFoundation\Response;
@@ -42,5 +44,17 @@ class AdherentController extends AbstractController
             'emprunts' => $emprunts,
         ]);
     }
+
+    #[Route('/mes-favoris', name: 'adherent_favoris')]
+    public function mesFavoris(Security $security): Response
+    {
+        /** @var User $user */
+        $user = $security->getUser();
+
+        return $this->render('adherent/favoris.html.twig', [
+            'favoris' => $user->getFavoris(),
+        ]);
+    }
+
 
 }
