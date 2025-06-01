@@ -46,9 +46,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Emprunt::class, mappedBy: 'adherent')]
     private Collection $emprunts;
 
+    /**
+     * @var Collection<int, Book>
+     */
+    #[ORM\ManyToMany(targetEntity: Book::class, inversedBy: 'usersWhoFavorited')]
+    private Collection $favoris;
+
     public function __construct()
     {
         $this->emprunts = new ArrayCollection();
+        $this->favoris = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -178,6 +185,30 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
                 $emprunt->setAdherent(null);
             }
         }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Book>
+     */
+    public function getFavoris(): Collection
+    {
+        return $this->favoris;
+    }
+
+    public function addFavori(Book $favori): static
+    {
+        if (!$this->favoris->contains($favori)) {
+            $this->favoris->add($favori);
+        }
+
+        return $this;
+    }
+
+    public function removeFavori(Book $favori): static
+    {
+        $this->favoris->removeElement($favori);
 
         return $this;
     }

@@ -41,9 +41,16 @@ class Book
     #[ORM\OneToMany(targetEntity: Emprunt::class, mappedBy: 'livre')]
     private Collection $emprunts;
 
+    /**
+     * @var Collection<int, User>
+     */
+    #[ORM\ManyToMany(targetEntity: User::class, mappedBy: 'favoris')]
+    private Collection $usersWhoFavorited;
+
     public function __construct()
     {
         $this->emprunts = new ArrayCollection();
+        $this->usersWhoFavorited = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -148,6 +155,33 @@ class Book
             if ($emprunt->getLivre() === $this) {
                 $emprunt->setLivre(null);
             }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, User>
+     */
+    public function getUsersWhoFavorited(): Collection
+    {
+        return $this->usersWhoFavorited;
+    }
+
+    public function addUsersWhoFavorited(User $usersWhoFavorited): static
+    {
+        if (!$this->usersWhoFavorited->contains($usersWhoFavorited)) {
+            $this->usersWhoFavorited->add($usersWhoFavorited);
+            $usersWhoFavorited->addFavori($this);
+        }
+
+        return $this;
+    }
+
+    public function removeUsersWhoFavorited(User $usersWhoFavorited): static
+    {
+        if ($this->usersWhoFavorited->removeElement($usersWhoFavorited)) {
+            $usersWhoFavorited->removeFavori($this);
         }
 
         return $this;
