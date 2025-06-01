@@ -43,7 +43,7 @@ final class BookController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_book_show', methods: ['GET'])]
+    #[Route('/{id}', name: 'app_book_show')]
     public function show(Book $book): Response
     {
         return $this->render('book/show.html.twig', [

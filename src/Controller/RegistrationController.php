@@ -50,7 +50,7 @@ class RegistrationController extends AbstractController
             $this->addFlash('success', 'Votre compte a été créé avec succès ! Vous êtes maintenant connecté.');
 
             // Rediriger vers la page d'accueil
-            return $this->redirectToRoute('app_home');
+            return $this->redirectToRoute('app_adherent_dashboard');
         }
 
         return $this->render('registration/register.html.twig', [
