@@ -10,12 +10,18 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 class RegistrationController extends AbstractController
 {
     #[Route('/register', name: 'app_register')]
-    public function register(Request $request, UserPasswordHasherInterface $passwordHasher, EntityManagerInterface $entityManager): Response
-    {
+    public function register(
+        Request $request, 
+        UserPasswordHasherInterface $passwordHasher, 
+        EntityManagerInterface $entityManager,
+        TokenStorageInterface $tokenStorage
+    ): Response {
         $user = new User();
         $form = $this->createForm(RegistrationFormType::class, $user);
         $form->handleRequest($request);
@@ -32,7 +38,18 @@ class RegistrationController extends AbstractController
             $entityManager->persist($user);
             $entityManager->flush();
 
-            // rediriger ou login automatique, etc.
+            // Connecter automatiquement l'utilisateur
+            $token = new UsernamePasswordToken(
+                $user,
+                'main', // nom de votre firewall (généralement 'main')
+                $user->getRoles()
+            );
+            $tokenStorage->setToken($token);
+
+            // Ajouter un message de succès
+            $this->addFlash('success', 'Votre compte a été créé avec succès ! Vous êtes maintenant connecté.');
+
+            // Rediriger vers la page d'accueil
             return $this->redirectToRoute('app_home');
         }
 

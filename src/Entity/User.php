@@ -86,9 +86,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getRoles(): array
     {
         $roles = $this->roles;
-        // guarantee every user at least has ROLE_USER
-        $roles[] = 'ROLE_USER';
-
+        
+        // Si l'utilisateur n'a aucun rôle spécifique, on lui donne ROLE_ADHERENT par défaut
+        if (empty($roles)) {
+            $roles[] = 'ROLE_ADHERENT';
+        }
+        
         return array_unique($roles);
     }
 

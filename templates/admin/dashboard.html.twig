@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+{% block title %}Dashboard Admin - Bibliothèque{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <h1>Tableau de bord administrateur</h1>
+
+    <h2 class="mt-4">📚 Emprunts</h2>
+
+    <div class="row mt-3">
+        <div class="col-md-4">
+            <h3>En cours</h3>
+            <ul class="list-group">
+                {% for emprunt in empruntsEnCours %}
+                    <li class="list-group-item">
+                        {{ emprunt.livre.titre }} - {{ emprunt.adherent.firstName }} {{ emprunt.adherent.lastName }}
+                    </li>
+                {% else %}
+                    <li class="list-group-item">Aucun emprunt en cours</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="col-md-4">
+            <h3>Rendus</h3>
+            <ul class="list-group">
+                {% for emprunt in empruntsRendus %}
+                    <li class="list-group-item text-success">
+                        {{ emprunt.livre.titre }} - {{ emprunt.adherent.firstName }} {{ emprunt.adherent.lastName }} (retourné : {{ emprunt.dateRetour|date('d/m/Y') }})
+                    </li>
+                {% else %}
+                    <li class="list-group-item">Aucun emprunt rendu</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <h2 class="mt-5">👤 Adhérents & Emprunts</h2>
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Nombre d'emprunts</th>
+                <th>Livres empruntés</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for adherent in adherents %}
+                <tr>
+                    <td>{{ adherent.firstName }}</td>
+                    <td>{{ adherent.email }}</td>
+                    <td>{{ adherent.emprunts|length }}</td>
+                    <td>
+                        <ul>
+                            {% for emprunt in adherent.emprunts %}
+                                <li>{{ emprunt.livre.titre }} {% if emprunt.dateRetour %}(rendu le {{ emprunt.dateRetour|date('d/m/Y') }}){% endif %}</li>
+                            {% endfor %}
+                        </ul>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4">Aucun adhérent trouvé.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -40,4 +40,34 @@ class EmpruntRepository extends ServiceEntityRepository
     //            ->getOneOrNullResult()
     //        ;
     //    }
+
+    // src/Repository/EmpruntRepository.php
+
+    public function findEnCours(): array
+    {
+        return $this->createQueryBuilder('e')
+            ->where('e.dateRetour IS NULL')
+            ->getQuery()
+            ->getResult();
+    }
+
+    // public function findEnRetard(): array
+    // {
+    //     return $this->createQueryBuilder('e')
+    //         ->where('e.dateRetour IS NULL')
+    //         ->andWhere('e.dateFin < :today')
+    //         ->setParameter('today', new \DateTime())
+    //         ->getQuery()
+    //         ->getResult();
+    // }
+
+    public function findRendus(): array
+    {
+        return $this->createQueryBuilder('e')
+            ->where('e.dateRetour IS NOT NULL')
+            ->getQuery()
+            ->getResult();
+    }
+
+
 }

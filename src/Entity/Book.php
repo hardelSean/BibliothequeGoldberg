@@ -22,8 +22,8 @@ class Book
     #[ORM\Column(length: 255)]
     private ?string $auteur = null;
 
-    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
-    private ?\DateTimeImmutable $datePublication = null;
+    #[ORM\Column(type: 'datetime')]
+    private ?\DateTime $datePublication = null;
 
     #[ORM\Column(length: 255)]
     private ?string $ISBN = null;
@@ -75,12 +75,12 @@ class Book
         return $this;
     }
 
-    public function getDatePublication(): ?\DateTimeImmutable
+    public function getDatePublication(): ?\DateTime
     {
         return $this->datePublication;
     }
 
-    public function setDatePublication(\DateTimeImmutable $datePublication): static
+    public function setDatePublication(\DateTime $datePublication): static
     {
         $this->datePublication = $datePublication;
 

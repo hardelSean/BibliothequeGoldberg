@@ -3,9 +3,10 @@
 {% block title %}Mes emprunts{% endblock %}
 
 {% block body %}
-    <h2>Mes emprunts</h2>
+<div class="container py-4">
+    <h2 class="text-center mb-4">Mes emprunts</h2>
 
-    <table class="table">
+    <table class="table table-striped mx-auto" style="max-width: 800px;">
         <thead>
             <tr>
                 <th>Livre</th>
@@ -15,24 +16,29 @@
             </tr>
         </thead>
         <tbody>
-        {% for emprunt in emprunts %}
-            <tr>
-                <td>{{ emprunt.livre.titre }}</td>
-                <td>{{ emprunt.dateEmprunt|date('d/m/Y') }}</td>
-                <td>
-                    {% if emprunt.dateRetour %}
-                        {{ emprunt.dateRetour|date('d/m/Y') }}
-                    {% else %}
-                        En cours
-                    {% endif %}
-                </td>
-                <td>
-                    {% if emprunt.dateRetour is null %}
-                        <a href="{{ path('app_emprunt_retourner', {'id': emprunt.id}) }}" class="btn btn-sm btn-success">Retourner</a>
-                    {% endif %}
-                </td>
-            </tr>
-        {% endfor %}
+            {% for emprunt in emprunts %}
+                <tr>
+                    <td>{{ emprunt.livre.titre }}</td>
+                    <td>{{ emprunt.dateEmprunt|date('d/m/Y') }}</td>
+                    <td>
+                        {% if emprunt.dateRetour %}
+                            {{ emprunt.dateRetour|date('d/m/Y') }}
+                        {% else %}
+                            En cours
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if emprunt.dateRetour is null %}
+                            <a href="{{ path('app_emprunt_retourner', {'id': emprunt.id}) }}" class="btn btn-sm btn-success">Retourner</a>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4" class="text-center">Aucun emprunt trouvé.</td>
+                </tr>
+            {% endfor %}
         </tbody>
     </table>
+</div>
 {% endblock %}

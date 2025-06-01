@@ -5,184 +5,138 @@
 {% block stylesheets %}
 {{ parent() }}
 <style>
+    body {
+        background-color: #f4f6f8;
+        color: #333;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
     .hero {
-        min-height: 80vh;
-        background: var(--primary);
+        background: linear-gradient(135deg, #4a90e2, #145ea8);
         color: white;
+        padding: 80px 0;
+        text-align: center;
         position: relative;
         overflow: hidden;
     }
-
-    .book-icon {
-        position: absolute;
-        opacity: 0.1;
-        transform: rotate(-15deg);
+    .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        font-weight: 700;
     }
-
-    .search-box {
-        background: rgba(255, 255, 255, 0.1);
-        border: none;
-        border-radius: 25px;
-        color: white;
-        padding: 10px 20px;
+    .hero p {
+        font-size: 1.3rem;
+        margin-bottom: 40px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
     }
-
+    .btn-primary {
+        background-color: #ffd700;
+        color: #145ea8;
+        font-weight: 600;
+        padding: 12px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+    }
+    .btn-primary:hover {
+        background-color: #e6c200;
+        color: #0f477a;
+    }
+    .categories {
+        padding: 60px 20px;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+    .categories h2 {
+        text-align: center;
+        margin-bottom: 40px;
+        font-size: 2.2rem;
+        color: #145ea8;
+    }
+    .category-list {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
     .category-card {
         background: white;
-        border-radius: 15px;
-        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgb(0 0 0 / 0.1);
+        border-radius: 12px;
+        width: 220px;
+        padding: 25px;
+        text-align: center;
         cursor: pointer;
-        opacity: 1;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-
     .category-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        transform: translateY(-8px);
+        box-shadow: 0 12px 24px rgb(0 0 0 / 0.15);
     }
-
-    .stats-container {
-        background: var(--secondary);
+    .category-card h3 {
+        margin-bottom: 10px;
+        color: #145ea8;
+        font-size: 1.4rem;
+    }
+    .category-card p {
+        color: #666;
+        font-size: 1rem;
+    }
+    .info-section {
+        background-color: #145ea8;
         color: white;
+        padding: 50px 20px;
+        text-align: center;
+    }
+    .info-section h2 {
+        margin-bottom: 25px;
+        font-size: 2rem;
+    }
+    .info-section p {
+        max-width: 700px;
+        margin: 0 auto;
+        font-size: 1.1rem;
+        line-height: 1.6;
     }
 </style>
 {% endblock %}
 
 {% block body %}
-    <!-- Hero Section -->
-    <section class="hero d-flex align-items-center">
-        <svg class="book-icon" width="400" height="400" viewBox="0 0 24 24">
-            <path fill="white" d="M21,5c-1.11-0.35-2.33-0.5-3.5-0.5c-1.95,0-4.05,0.4-5.5,1.5c-1.45-1.1-3.55-1.5-5.5-1.5S2.45,4.9,1,6v14.65 c0,0.25,0.25,0.5,0.5,0.5c0.1,0,0.15-0.05,0.25-0.05C3.1,20.45,5.05,20,6.5,20c1.95,0,4.05,0.4,5.5,1.5c1.35-0.85,3.8-1.5,5.5-1.5 c1.65,0,3.35,0.3,4.75,1.05c0.1,0.05,0.15,0.05,0.25,0.05c0.25,0,0.5-0.25,0.5-0.5V6C22.4,5.55,21.75,5.25,21,5z M21,18.5 c-1.1-0.35-2.3-0.5-3.5-0.5c-1.7,0-4.15,0.65-5.5,1.5V8c1.35-0.85,3.8-1.5,5.5-1.5c1.2,0,2.4,0.15,3.5,0.5V18.5z"/>
-        </svg>
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <h1 class="display-3 fw-bold mb-4">Découvrez un monde de connaissances</h1>
-                    <p class="lead mb-4">Plus de 50,000 livres à portée de main. Explorez notre collection diversifiée.</p>
-                    <input type="search" class="search-box w-75" placeholder="Rechercher un livre, un auteur...">
-                </div>
+    <section class="hero">
+        <h1>Bienvenue à la Bibliothèque Goldberg</h1>
+        <p>Explorez des milliers de livres, découvrez des auteurs passionnants et participez à nos événements culturels. La connaissance n'a jamais été aussi accessible.</p>
+        {% if not app.user %}
+            <a href="{{ path('app_register') }}" class="btn-primary">Créer un compte</a>
+            &nbsp;&nbsp;&nbsp;
+            <a href="{{ path('app_login') }}" class="btn-primary" style="background-color: white; color: #145ea8;">Se connecter</a>
+        {% endif %}
+    </section>
+
+    <section class="categories">
+        <h2>Nos principales catégories</h2>
+        <div class="category-list">
+            <div class="category-card">
+                <h3>Fiction</h3>
+                <p>Plongez dans plus de 2500 romans captivants.</p>
+            </div>
+            <div class="category-card">
+                <h3>Sciences</h3>
+                <p>Explorez les découvertes scientifiques récentes.</p>
+            </div>
+            <div class="category-card">
+                <h3>Histoire</h3>
+                <p>Voyagez à travers le temps avec nos livres d'histoire.</p>
+            </div>
+            <div class="category-card">
+                <h3>Arts</h3>
+                <p>Admirez la beauté avec plus de 900 ouvrages d'art.</p>
             </div>
         </div>
     </section>
 
-    <!-- Categories Section -->
-    <section class="py-5">
-        <div class="container">
-            <h2 class="text-center mb-5">Nos Catégories</h2>
-            <div class="row g-4">
-                <div class="col-md-3">
-                    <div class="category-card p-4 text-center">
-                        <h3>Fiction</h3>
-                        <p>2,500+ livres</p>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="category-card p-4 text-center">
-                        <h3>Sciences</h3>
-                        <p>1,800+ livres</p>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="category-card p-4 text-center">
-                        <h3>Histoire</h3>
-                        <p>1,200+ livres</p>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="category-card p-4 text-center">
-                        <h3>Arts</h3>
-                        <p>900+ livres</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="info-section">
+        <h2>Pourquoi choisir la Bibliothèque Goldberg ?</h2>
+        <p>Nous proposons une expérience utilisateur unique avec des milliers de livres, des événements culturels réguliers, et une communauté passionnée. Connectez-vous pour emprunter vos livres favoris et participer à nos clubs de lecture.</p>
     </section>
-
-    <!-- Stats Section -->
-    <section class="stats-container py-5">
-        <div class="container">
-            <div class="row text-center">
-                <div class="col-md-4">
-                    <h3 class="counter">50,000+</h3>
-                    <p>Livres</p>
-                </div>
-                <div class="col-md-4">
-                    <h3 class="counter">10,000+</h3>
-                    <p>Membres</p>
-                </div>
-                <div class="col-md-4">
-                    <h3 class="counter">500+</h3>
-                    <p>Événements annuels</p>
-                </div>
-            </div>
-        </div>
-    </section>
-{% endblock %}
-
-{% block javascripts %}
-    <script>
-        // Register ScrollTrigger plugin
-        gsap.registerPlugin(ScrollTrigger);
-
-        document.addEventListener('DOMContentLoaded', () => {
-            // Animation du hero
-            gsap.from('.hero h1', {
-                duration: 1,
-                y: 100,
-                opacity: 0,
-                ease: 'power3.out'
-            });
-
-            gsap.from('.hero p', {
-                duration: 1,
-                y: 50,
-                opacity: 0,
-                delay: 0.3,
-                ease: 'power3.out'
-            });
-
-            gsap.from('.search-box', {
-                duration: 1,
-                y: 50,
-                opacity: 0,
-                delay: 0.6,
-                ease: 'power3.out'
-            });
-
-            // Animation des cartes de catégories
-            const cards = document.querySelectorAll('.category-card');
-            cards.forEach((card, index) => {
-                gsap.from(card, {
-                    duration: 0.8,
-                    y: 50,
-                    opacity: 0,
-                    delay: index * 0.2,
-                    scrollTrigger: {
-                        trigger: card,
-                        start: "top 80%",
-                        toggleActions: "play none none none"
-                    }
-                });
-            });
-
-            // Animation des statistiques
-            gsap.from('.counter', {
-                duration: 1,
-                y: 50,
-                opacity: 0,
-                stagger: 0.2,
-                scrollTrigger: {
-                    trigger: '.stats-container',
-                    start: 'top 80%'
-                }
-            });
-
-            // Animation du livre en arrière-plan
-            gsap.to('.book-icon', {
-                duration: 20,
-                rotation: 360,
-                repeat: -1,
-                ease: 'none'
-            });
-        });
-    </script>
 {% endblock %}
