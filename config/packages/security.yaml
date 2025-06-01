@@ -29,6 +29,5 @@ security:
                 #always_remember_me: true
 
     access_control:
-        # Exemple d’accès pour les admins :
-        # - { path: ^/admin, roles: ROLE_ADMIN }
-        # Pour l’instant accès libre partout (à sécuriser plus tard)
+        - { path: ^/adherent, roles: ROLE_ADHERENT }
+        - { path: ^/admin, roles: ROLE_ADMIN }

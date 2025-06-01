@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Emprunt;
 use App\Form\EmpruntForm;
+use App\Repository\BookRepository;
 use App\Repository\EmpruntRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -22,25 +23,60 @@ final class EmpruntController extends AbstractController
         ]);
     }
 
-    #[Route('/new', name: 'app_emprunt_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager): Response
+    #[Route('/emprunt/new/{id}', name: 'app_emprunt_new', methods: ['GET', 'POST'])]
+    public function newEmprunt(
+        int $id,
+        BookRepository $bookRepository,
+        EmpruntRepository $empruntRepository,
+        EntityManagerInterface $entityManager
+    ): Response
     {
-        $emprunt = new Emprunt();
-        $form = $this->createForm(EmpruntForm::class, $emprunt);
-        $form->handleRequest($request);
+        $book = $bookRepository->find($id);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->persist($emprunt);
-            $entityManager->flush();
-
-            return $this->redirectToRoute('app_emprunt_index', [], Response::HTTP_SEE_OTHER);
+        if (!$book) {
+            throw $this->createNotFoundException('Livre non trouvé.');
         }
 
-        return $this->render('emprunt/new.html.twig', [
-            'emprunt' => $emprunt,
-            'form' => $form,
+        // Vérifier qu'il y a des exemplaires disponibles
+        if ($book->getNbExemplairesDispo() <= 0) {
+            $this->addFlash('error', 'Aucun exemplaire disponible pour ce livre.');
+            return $this->redirectToRoute('app_adherent_dashboard');
+        }
+
+        $adherent = $this->getUser();
+
+        // Vérifier un emprunt actif pour ce livre
+        $existingEmprunt = $empruntRepository->findOneBy([
+            'adherent' => $adherent,
+            'livre' => $book,
+            'dateRetour' => null,
         ]);
+
+        if ($existingEmprunt) {
+            $this->addFlash('error', 'Vous avez déjà un emprunt actif pour ce livre.');
+            return $this->redirectToRoute('app_adherent_dashboard');
+        }
+
+        // Créer l'objet Emprunt
+        $emprunt = new Emprunt();
+        $emprunt->setLivre($book);
+        $emprunt->setAdherent($adherent);
+        $emprunt->setDateEmprunt(new \DateTime());
+        $emprunt->setDateRetour(null);
+
+
+        // Décrémenter le nombre d'exemplaires disponibles
+        $book->setNbExemplairesDispo($book->getNbExemplairesDispo() - 1);
+
+        // Persister en base
+        $entityManager->persist($emprunt);
+        $entityManager->flush();
+
+        $this->addFlash('success', 'Emprunt enregistré avec succès.');
+
+        return $this->redirectToRoute('app_adherent_dashboard');
     }
+
 
     #[Route('/{id}', name: 'app_emprunt_show', methods: ['GET'])]
     public function show(Emprunt $emprunt): Response
@@ -78,4 +114,35 @@ final class EmpruntController extends AbstractController
 
         return $this->redirectToRoute('app_emprunt_index', [], Response::HTTP_SEE_OTHER);
     }
+
+    #[Route('/emprunt/retourner/{id}', name: 'app_emprunt_retourner')]
+    public function retournerEmprunt(
+        int $id,
+        EmpruntRepository $empruntRepository,
+        EntityManagerInterface $em
+    ): Response {
+        $emprunt = $empruntRepository->find($id);
+
+        if (!$emprunt || $emprunt->getAdherent() !== $this->getUser()) {
+            throw $this->createNotFoundException('Emprunt introuvable ou non autorisé.');
+        }
+
+        if ($emprunt->getDateRetour() !== null) {
+            $this->addFlash('warning', 'Ce livre a déjà été retourné.');
+            return $this->redirectToRoute('app_adherent_emprunts');
+        }
+
+        $emprunt->setDateRetour(new \DateTime());
+
+        // Ré-incrémenter le nombre d’exemplaires
+        $livre = $emprunt->getLivre();
+        $livre->setNbExemplairesDispo($livre->getNbExemplairesDispo() + 1);
+
+        $em->flush();
+
+        $this->addFlash('success', 'Livre retourné avec succès.');
+
+        return $this->redirectToRoute('app_adherent_emprunts');
+    }
+
 }

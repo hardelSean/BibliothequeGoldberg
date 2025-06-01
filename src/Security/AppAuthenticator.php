@@ -51,10 +51,21 @@ class AppAuthenticator extends AbstractLoginFormAuthenticator
             return new RedirectResponse($targetPath);
         }
 
-        // For example:
-        return new RedirectResponse($this->urlGenerator->generate('app_home'));
-        throw new \Exception('TODO: provide a valid redirect inside '.__FILE__);
+        $user = $token->getUser();
+
+        // Vérifie les rôles et redirige en fonction
+        if (in_array('ROLE_ADMIN', $user->getRoles(), true)) {
+            return new RedirectResponse($this->urlGenerator->generate('admin_dashboard'));
+        }
+
+        if (in_array('ROLE_ADHERENT', $user->getRoles(), true)) {
+            return new RedirectResponse($this->urlGenerator->generate('adherent_dashboard'));
+        }
+
+        // Par défaut, rediriger vers login ou une page d’erreur
+        return new RedirectResponse($this->urlGenerator->generate('app_login'));
     }
+    
 
     protected function getLoginUrl(Request $request): string
     {

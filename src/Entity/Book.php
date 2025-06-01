@@ -17,7 +17,7 @@ class Book
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $Titre = null;
+    private ?string $titre = null;
 
     #[ORM\Column(length: 255)]
     private ?string $auteur = null;
@@ -29,7 +29,7 @@ class Book
     private ?string $ISBN = null;
 
     #[ORM\Column]
-    private ?int $NbExemplairesDispo = null;
+    private ?int $nbExemplairesDispo = null;
 
     #[ORM\ManyToOne(inversedBy: 'books')]
     #[ORM\JoinColumn(nullable: false)]
@@ -51,14 +51,14 @@ class Book
         return $this->id;
     }
 
-    public function getTitre(): ?string
+    public function gettitre(): ?string
     {
-        return $this->Titre;
+        return $this->titre;
     }
 
-    public function setTitre(string $Titre): static
+    public function settitre(string $titre): static
     {
-        $this->Titre = $Titre;
+        $this->titre = $titre;
 
         return $this;
     }
@@ -99,14 +99,14 @@ class Book
         return $this;
     }
 
-    public function getNbExemplairesDispo(): ?int
+    public function getnbExemplairesDispo(): ?int
     {
-        return $this->NbExemplairesDispo;
+        return $this->nbExemplairesDispo;
     }
 
-    public function setNbExemplairesDispo(int $NbExemplairesDispo): static
+    public function setnbExemplairesDispo(int $nbExemplairesDispo): static
     {
-        $this->NbExemplairesDispo = $NbExemplairesDispo;
+        $this->nbExemplairesDispo = $nbExemplairesDispo;
 
         return $this;
     }

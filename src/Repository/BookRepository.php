@@ -40,4 +40,28 @@ class BookRepository extends ServiceEntityRepository
     //            ->getOneOrNullResult()
     //        ;
     //    }
+
+    public function findByFilters(?string $title, ?string $author, ?string $genre)
+    {
+        $qb = $this->createQueryBuilder('l');
+
+        if ($title) {
+            $qb->andWhere('l.titre LIKE :title')
+            ->setParameter('title', '%'.$title.'%');
+        }
+
+        if ($author) {
+            $qb->andWhere('l.auteur LIKE :author')
+            ->setParameter('author', '%'.$author.'%');
+        }
+
+        if ($genre) {
+            $qb->join('l.genre', 'g')
+            ->andWhere('g.id = :genre')
+            ->setParameter('genre', $genre);
+        }
+
+        return $qb->getQuery()->getResult();
+    }
+
 }

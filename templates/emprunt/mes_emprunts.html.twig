@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes emprunts{% endblock %}
+
+{% block body %}
+    <h2>Mes emprunts</h2>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Livre</th>
+                <th>Date d'emprunt</th>
+                <th>Date de retour</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for emprunt in emprunts %}
+            <tr>
+                <td>{{ emprunt.livre.titre }}</td>
+                <td>{{ emprunt.dateEmprunt|date('d/m/Y') }}</td>
+                <td>
+                    {% if emprunt.dateRetour %}
+                        {{ emprunt.dateRetour|date('d/m/Y') }}
+                    {% else %}
+                        En cours
+                    {% endif %}
+                </td>
+                <td>
+                    {% if emprunt.dateRetour is null %}
+                        <a href="{{ path('app_emprunt_retourner', {'id': emprunt.id}) }}" class="btn btn-sm btn-success">Retourner</a>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

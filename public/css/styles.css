@@ -1,0 +1,46 @@
+:root {
+    --primary: #2c3e50;
+    --secondary: #34495e;
+    --accent: #e74c3c;
+    --text-light: #ffffff;
+    --bg-light: #f5f7fa;
+    --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e0ecff 100%);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-gradient);
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    background-color: var(--primary) !important;
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link,
+.navbar .navbar-text {
+    color: var(--text-light) !important;
+    transition: all 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+    color: var(--accent) !important;
+    transform: translateY(-2px);
+}
+
+.table th {
+    background-color: var(--primary);
+    color: var(--text-light);
+}
+
+.btn-accent {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+}
+
+.btn-accent:hover {
+    background-color: #c0392b;
+}

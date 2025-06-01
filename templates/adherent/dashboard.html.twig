@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Espace Adhérent{% endblock %}
+
+{% block body %}
+<h1>Bienvenue sur votre espace adhérent</h1>
+
+<h2>Recherche de livres</h2>
+
+<form method="get" action="{{ path('app_adherent_dashboard') }}" class="mb-4">
+    <div class="mb-3">
+        <label for="title">Titre :</label>
+        <input type="text" id="title" name="title" value="{{ searchTitle }}" class="form-control" placeholder="Titre du livre">
+    </div>
+    <div class="mb-3">
+        <label for="author">Auteur :</label>
+        <input type="text" id="author" name="author" value="{{ searchAuthor }}" class="form-control" placeholder="Nom de l'auteur">
+    </div>
+    <div class="mb-3">
+        <label for="genre">Genre :</label>
+        <select id="genre" name="genre" class="form-control">
+            <option value="">-- Tous les genres --</option>
+            {% for genre in genres %}
+                <option value="{{ genre.id }}" {% if genre.id == searchGenre %}selected{% endif %}>{{ genre.nom }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Rechercher</button>
+</form>
+
+<h2>Liste des livres</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Auteur</th>
+            <th>Genre</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in books %}
+            <tr>
+                <td>{{ book.titre }}</td>
+                <td>{{ book.auteur }}</td>
+                <td>{{ book.genre.nom }}</td>
+                <td>
+                    <a href="{{ path('app_emprunt_new', {'id': book.id}) }}" class="btn btn-primary">Emprunter le livre</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">Aucun livre trouvé</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
