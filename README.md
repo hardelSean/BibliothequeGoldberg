@@ -63,10 +63,10 @@ Les mots de passe des utilisateurs Faker sont hashés, donc inutilisables sans m
 ## 🔐 Sécurité
 
 - Authentification via Symfony Security
-- Rôles : `ROLE_USER` pour les adhérents, `ROLE_ADMIN` pour les admins
+- Rôles : `ROLE_ADHERENT` pour les adhérents, `ROLE_ADMIN` pour les admins
 - Redirection automatique post-login :
-  - Adhérent → `/dashboard`
-  - Admin → `/admin`
+  - Adhérent → `/adherent/dashboard`
+  - Admin → `/adherent/admin`
 
 ---
 
@@ -75,11 +75,10 @@ Les mots de passe des utilisateurs Faker sont hashés, donc inutilisables sans m
 | URL | Description | Accès |
 |-----|-------------|-------|
 | `/` | Page d’accueil | Tous |
-| `/livres` | Liste des livres | Tous |
 | `/login` | Connexion | Tous |
 | `/register` | Inscription | Tous |
-| `/dashboard` | Tableau de bord adhérent | ROLE_ADHERENT |
-| `/admin` | Tableau de bord admin | ROLE_ADMIN |
+| `/adherent/dashboard` | Tableau de bord adhérent | ROLE_ADHERENT |
+| `/adherent/admin` | Tableau de bord admin | ROLE_ADMIN |
 
 ---
 
