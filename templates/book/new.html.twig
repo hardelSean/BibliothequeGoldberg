@@ -1,11 +1,30 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Book{% endblock %}
+{% block title %}Ajouter un nouveau livre{% endblock %}
+
+{# Ajoute la classe 'library-theme' au body pour cette page spécifique #}
+{% block body_class %}library-theme{% endblock %}
 
 {% block body %}
-    <h1>Create new Book</h1>
+    {# 1. En-tête "héroïque" pour le titre de la page #}
+    <div class="hero-header">
+        <h1>Ajouter un nouveau livre</h1>
+        <p>Remplissez les informations ci-dessous pour ajouter un nouvel ouvrage à la bibliothèque.</p>
+    </div>
 
-    {{ include('book/_form.html.twig') }}
+    {# 2. Section stylisée pour contenir le formulaire #}
+    <div class="books-section">
+        {# On pourrait mettre un titre de section si besoin, mais le hero header suffit #}
+        {# <h2 class="section-title">Informations sur le livre</h2> #}
 
-    <a href="{{ path('app_book_index') }}">back to list</a>
+        {# 3. Inclusion du formulaire (chemin corrigé) #}
+        {{ include('book/_form.html.twig') }}
+    </div>
+
+    {# 4. Lien de retour stylisé #}
+    <div class="mt-4">
+        <a href="{{ path('app_admin_dashboard') }}" class="btn btn-outline-library">
+            <i class="fas fa-arrow-left"></i> Retour au tableau de bord {# Pensez à ajouter FontAwesome si vous voulez des icônes #}
+        </a>
+    </div>
 {% endblock %}

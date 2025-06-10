@@ -3,9 +3,11 @@
 namespace App\Form;
 
 use App\Entity\Book;
+use App\Entity\Genre;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 
 class BookType extends AbstractType
 {
@@ -14,7 +16,10 @@ class BookType extends AbstractType
         $builder
             ->add('Titre')
             ->add('auteur')
-            ->add('genre')
+            ->add('genre', EntityType::class, [
+                'class' => Genre::class,
+                'choice_label' => 'nom',
+            ])
             ->add('datePublication', null, [
                 'widget' => 'single_text',
             ])

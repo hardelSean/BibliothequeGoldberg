@@ -59,12 +59,14 @@
                             <h3>Fiction</h3>
                         </div>
                         <p>Plongez dans plus de 2500 romans captivants, des classiques aux nouveautés.</p>
-                        <div class="category-actions">
-                            <a href="#" class="btn btn-sm btn-library-primary">
-                                👁️ Explorer
-                            </a>
-                            <span class="category-count">2,500+ livres</span>
-                        </div>
+                        {% if app.user and is_granted('ROLE_ADHERENT') %}
+                            <div class="category-actions">
+                                <a href="{{ path('app_adherent_dashboard') }}" class="btn btn-sm btn-library-primary">
+                                    👁️ Explorer 
+                                </a>
+                                <span class="category-count">2,500+ livres</span>
+                            </div>
+                        {% endif %}
                     </div>
 
                     <div class="category-card-modern">
@@ -73,12 +75,14 @@
                             <h3>Sciences</h3>
                         </div>
                         <p>Explorez les découvertes scientifiques récentes et les grands mystères de l'univers.</p>
-                        <div class="category-actions">
-                            <a href="#" class="btn btn-sm btn-library-primary">
-                                👁️ Explorer
-                            </a>
-                            <span class="category-count">1,800+ livres</span>
-                        </div>
+                        {% if app.user and is_granted('ROLE_ADHERENT') %}
+                            <div class="category-actions">
+                                <a href="{{ path('app_adherent_dashboard') }}" class="btn btn-sm btn-library-primary">
+                                    👁️ Explorer
+                                </a>
+                                <span class="category-count">1,800+ livres</span>
+                            </div>
+                        {% endif %}
                     </div>
 
                     <div class="category-card-modern">
@@ -87,12 +91,14 @@
                             <h3>Histoire</h3>
                         </div>
                         <p>Voyagez à travers le temps avec nos livres d'histoire, de l'Antiquité à nos jours.</p>
-                        <div class="category-actions">
-                            <a href="#" class="btn btn-sm btn-library-primary">
-                                👁️ Explorer
-                            </a>
-                            <span class="category-count">1,200+ livres</span>
-                        </div>
+                        {% if app.user and is_granted('ROLE_ADHERENT') %}
+                            <div class="category-actions">
+                                <a href="{{ path('app_adherent_dashboard') }}" class="btn btn-sm btn-library-primary">
+                                    👁️ Explorer
+                                </a>
+                                <span class="category-count">1,200+ livres</span>
+                            </div>
+                        {% endif %}
                     </div>
 
                     <div class="category-card-modern">
@@ -101,12 +107,14 @@
                             <h3>Arts</h3>
                         </div>
                         <p>Admirez la beauté avec plus de 900 ouvrages d'art, photographie et créativité.</p>
-                        <div class="category-actions">
-                            <a href="#" class="btn btn-sm btn-library-primary">
-                                👁️ Explorer
-                            </a>
-                            <span class="category-count">900+ livres</span>
-                        </div>
+                        {% if app.user and is_granted('ROLE_ADHERENT') %}
+                            <div class="category-actions">
+                                <a href="{{ path('app_adherent_dashboard') }}" class="btn btn-sm btn-library-primary">
+                                    👁️ Explorer
+                                </a>
+                                <span class="category-count">900+ livres</span>
+                            </div>
+                        {% endif %}
                     </div>
                 </div>
             </div>
@@ -157,14 +165,16 @@
             {% else %}
                 <div class="cta-section">
                     <h3>Bon retour {{ app.user.firstName }} !</h3>
-                    <div class="cta-buttons">
-                        <a href="{{ path('app_adherent_dashboard') }}" class="btn btn-library-primary btn-lg">
-                            🔍 Explorer le catalogue
-                        </a>
-                        <a href="{{ path('app_adherent_emprunts') }}" class="btn btn-outline-library btn-lg">
-                            📋 Mes emprunts
-                        </a>
-                    </div>
+                    {% if app.user and is_granted('ROLE_ADHERENT') %}
+                        <div class="cta-buttons">
+                            <a href="{{ path('app_adherent_dashboard') }}" class="btn btn-library-primary btn-lg">
+                                🔍 Explorer le catalogue
+                            </a>
+                            <a href="{{ path('app_adherent_emprunts') }}" class="btn btn-outline-library btn-lg">
+                                📋 Mes emprunts
+                            </a>
+                        </div>
+                    {% endif %}
                 </div>
             {% endif %}
         </div>

@@ -1,4 +1,60 @@
 {{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button class="btn">{{ button_label|default('Save') }}</button>
+    <div class="row">
+        {# On utilise le système de grille de Bootstrap pour une meilleure mise en page #}
+        <div class="col-md-6 mb-3">
+            {{ form_row(form.Titre, {
+                'label': 'Titre du livre',
+                'label_attr': {'class': 'form-label library-label'},
+                'attr': {'class': 'form-control library-input', 'placeholder': 'Ex: Le Seigneur des Anneaux'}
+            }) }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form_row(form.auteur, {
+                'label': 'Auteur',
+                'label_attr': {'class': 'form-label library-label'},
+                'attr': {'class': 'form-control library-input', 'placeholder': 'Ex: J.R.R. Tolkien'}
+            }) }}
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            {{ form_row(form.genre, {
+                'label': 'Genre littéraire',
+                'label_attr': {'class': 'form-label library-label'},
+                'attr': {'class': 'form-select library-input'}
+            }) }}
+            {# On utilise la classe 'form-select' de Bootstrap pour styliser la liste déroulante #}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form_row(form.datePublication, {
+                'label': 'Date de publication',
+                'label_attr': {'class': 'form-label library-label'},
+                'attr': {'class': 'form-control library-input'}
+            }) }}
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            {{ form_row(form.ISBN, {
+                'label': 'Code ISBN',
+                'label_attr': {'class': 'form-label library-label'},
+                'attr': {'class': 'form-control library-input', 'placeholder': 'Ex: 978-2-07-061282-8'}
+            }) }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form_row(form.NbExemplairesDispo, {
+                'label': 'Nombre d\'exemplaires',
+                'label_attr': {'class': 'form-label library-label'},
+                'attr': {'class': 'form-control library-input', 'min': 0}
+            }) }}
+        </div>
+    </div>
+
+    {# Le bouton de soumission, bien stylisé et centré #}
+    <div class="d-grid gap-2 mt-4">
+        <button class="btn btn-library-primary btn-lg">{{ button_label|default('Enregistrer le livre') }}</button>
+    </div>
+
 {{ form_end(form) }}
