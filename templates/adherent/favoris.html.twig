@@ -17,7 +17,7 @@
                     <div class="card h-100">
                         <div class="card-body">
                             <h5 class="card-title">{{ livre.titre }}</h5>
-                            <p class="card-text"><strong>Auteur :</strong> {{ livre.auteur }}</p>
+                            <p class="card-text"><strong>Auteur :</strong> {{ livre.author.PrenomNom }}</p>
                         </div>
                         <div class="card-footer text-end">
                             <a href="{{ path('book_toggle_favori', {'id': livre.id}) }}" class="btn btn-sm btn-outline-danger">

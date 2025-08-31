@@ -2,6 +2,7 @@
 
 namespace App\Form;
 
+use App\Entity\Author;
 use App\Entity\Book;
 use App\Entity\Genre;
 use Symfony\Component\Form\AbstractType;
@@ -15,7 +16,11 @@ class BookType extends AbstractType
     {
         $builder
             ->add('Titre')
-            ->add('auteur')
+            ->add('author', EntityType::class, [
+                'class' => Author::class,
+                'choice_label' => 'PrenomNom',
+                'placeholder' => 'Sélectionner un auteur',
+            ])
             ->add('genre', EntityType::class, [
                 'class' => Genre::class,
                 'choice_label' => 'nom',

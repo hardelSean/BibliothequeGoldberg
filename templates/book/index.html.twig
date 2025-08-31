@@ -72,8 +72,8 @@
                     <tr>
                         <td>{{ book.id }}</td>
                         <td>{{ book.Titre }}</td>
-                        <td>{{ book.auteur }}</td>
-                        <td>{{ book.genre }}</td>
+                        <td>{{ book.author.prenomNom }}</td> <!-- Mise à jour ici -->
+                        <td>{{ book.genre.nom }}</td>
                         <td>{{ book.datePublication ? book.datePublication|date('Y-m-d') : '' }}</td>
                         <td>{{ book.ISBN }}</td>
                         <td>{{ book.NbExemplairesDispo }}</td>

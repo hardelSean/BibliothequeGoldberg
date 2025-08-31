@@ -1,0 +1,131 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Author Index{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<style>
+    :root {
+        --primary: #2c3e50;
+        --secondary: #34495e;
+        --accent: #e74c3c;
+        --text-light: #ffffff;
+        --bg-light: #f5f7fa;
+        --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e0ecff 100%);
+        --library-blue: #145ea8;
+        --library-blue-light: #4a90e2;
+        --library-gold: #ffd700;
+        --library-gold-dark: #e6c200;
+        --library-bg: #f4f6f8;
+    }
+
+    body {
+        background-color: var(--library-bg);
+        color: #333;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .hero-header {
+        background: linear-gradient(135deg, var(--library-blue-light), var(--library-blue));
+        color: white;
+        padding: 40px 0;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .hero-header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .table-library {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        margin-bottom: 0;
+    }
+
+    .table-library-header {
+        background: linear-gradient(135deg, var(--library-blue), var(--library-blue-light));
+    }
+
+    .table-library-header th {
+        border: none;
+        font-weight: 600;
+        padding: 20px 15px;
+        color: white;
+    }
+
+    .table-library td {
+        padding: 15px;
+        border-top: 1px solid #e9ecef;
+        vertical-align: middle;
+        text-align: center;
+    }
+
+    .btn-outline-library {
+        color: var(--library-blue);
+        border-color: var(--library-blue);
+        transition: all 0.3s ease;
+        padding: 8px 16px;
+        border-radius: 6px;
+        text-decoration: none;
+        display: inline-block;
+        margin: 2px;
+    }
+
+    .btn-outline-library:hover {
+        background-color: var(--library-blue);
+        border-color: var(--library-blue);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(20, 94, 168, 0.2);
+        color: white;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #666;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<section class="hero-header">
+    <h1>Author Index</h1>
+</section>
+
+<div class="container py-4">
+    <div class="table-responsive">
+        <table class="table-library">
+            <thead class="table-library-header">
+                <tr>
+                    <th>Id</th>
+                    <th>PrenomNom</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for author in authors %}
+                <tr>
+                    <td>{{ author.id }}</td>
+                    <td>{{ author.PrenomNom }}</td>
+                    <td>
+                        <a href="{{ path('app_author_show', {'id': author.id}) }}" class="btn-outline-library">Show</a>
+                        <a href="{{ path('app_author_edit', {'id': author.id}) }}" class="btn-outline-library">Edit</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="3" class="empty-state">No records found</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <a href="{{ path('app_author_new') }}" class="btn-library-primary">Create new</a>
+</div>
+{% endblock %}

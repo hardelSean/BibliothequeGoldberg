@@ -19,9 +19,6 @@ class Book
     #[ORM\Column(length: 255)]
     private ?string $titre = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $auteur = null;
-
     #[ORM\Column(type: 'datetime')]
     private ?\DateTime $datePublication = null;
 
@@ -34,6 +31,10 @@ class Book
     #[ORM\ManyToOne(inversedBy: 'books')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Genre $genre = null;
+
+    #[ORM\ManyToOne(inversedBy: 'books')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Author $author = null;
 
     /**
      * @var Collection<int, Emprunt>
@@ -66,18 +67,6 @@ class Book
     public function settitre(string $titre): static
     {
         $this->titre = $titre;
-
-        return $this;
-    }
-
-    public function getAuteur(): ?string
-    {
-        return $this->auteur;
-    }
-
-    public function setAuteur(string $auteur): static
-    {
-        $this->auteur = $auteur;
 
         return $this;
     }
@@ -136,6 +125,17 @@ class Book
     public function getEmprunts(): Collection
     {
         return $this->emprunts;
+    }
+
+    public function getAuthor(): ?Author
+    {
+        return $this->author;
+    }
+
+    public function setAuthor(?Author $author): static
+    {
+        $this->author = $author;
+        return $this;
     }
 
     public function addEmprunt(Emprunt $emprunt): static

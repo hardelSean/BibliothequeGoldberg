@@ -51,9 +51,10 @@ class BookRepository extends ServiceEntityRepository
         }
 
         if ($author) {
-            $qb->andWhere('l.auteur LIKE :author')
-            ->setParameter('author', '%'.$author.'%');
-        }
+            $qb->join('l.author', 'a') // jointure avec Author
+           ->andWhere('a.PrenomNom LIKE :author') // ou 'a.lastname', selon ton entité Author
+           ->setParameter('author', '%' . $author . '%');
+    }
 
         if ($genre) {
             $qb->join('l.genre', 'g')
