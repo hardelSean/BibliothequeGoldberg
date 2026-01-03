@@ -33,7 +33,7 @@ Prérequis : PHP, Composer et une base de données MySQL locale (ou Docker).
 
 1.  **Cloner le projet**
     ```bash
-    git clone [https://github.com/TON_PSEUDO/bibliotheque-goldberg.git](https://github.com/TON_PSEUDO/bibliotheque-goldberg.git)
+    git clone git@github.com:hardelSean/BibliothequeGoldberg.git
     cd bibliotheque-goldberg
     ```
 
