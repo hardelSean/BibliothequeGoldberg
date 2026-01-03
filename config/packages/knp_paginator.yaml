@@ -1,0 +1,14 @@
+knp_paginator:
+    page_range: 5                       # Nombre de liens de pages visibles (1 2 3 4 5 ...)
+    default_options:
+        page_name: page                 # Nom du paramètre dans l'URL (?page=2)
+        sort_field_name: sort           # Nom du paramètre de tri
+        sort_direction_name: direction  # Nom du paramètre de direction
+        distinct: true                  # Garantir des résultats distincts
+        filter_field_name: filterField  # Nom du paramètre de filtre
+        filter_value_name: filterValue  # Nom du paramètre de valeur de filtre
+    template:
+        # C'est ici qu'on active le design Bootstrap 5
+        pagination: '@KnpPaginator/Pagination/twitter_bootstrap_v4_pagination.html.twig'
+        sortable: '@KnpPaginator/Pagination/sortable_link.html.twig'
+        filtration: '@KnpPaginator/Pagination/filtration.html.twig'

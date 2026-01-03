@@ -11,6 +11,8 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use App\Form\ChangePasswordType;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 #[Route('/account')]
 #[IsGranted('ROLE_USER')] // Accessible aux Adhérents ET aux Admins
@@ -82,6 +84,44 @@ class AccountController extends AbstractController
 
         return $this->render('front/account/profile.html.twig', [
             'form' => $form,
+        ]);
+    }
+
+    #[Route('/account/password', name: 'app_account_change_password')]
+    public function changePassword(
+        Request $request, 
+        UserPasswordHasherInterface $passwordHasher, 
+        EntityManagerInterface $entityManager
+    ): Response
+    {
+        /** @var User $user */
+        $user = $this->getUser();
+        $form = $this->createForm(ChangePasswordType::class);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            // 1. Vérifier que l'ancien mot de passe est bon
+            $currentPassword = $form->get('currentPassword')->getData();
+            
+            if (!$passwordHasher->isPasswordValid($user, $currentPassword)) {
+                // Si le mot de passe actuel est faux, on ajoute une erreur au formulaire
+                $this->addFlash('danger', 'Votre mot de passe actuel est incorrect.');
+            } else {
+                // 2. Si c'est bon, on hash le nouveau
+                $newPassword = $form->get('plainPassword')->getData();
+                $user->setPassword(
+                    $passwordHasher->hashPassword($user, $newPassword)
+                );
+
+                $entityManager->flush();
+
+                $this->addFlash('success', 'Votre mot de passe a bien été modifié !');
+                return $this->redirectToRoute('app_account_dashboard');
+            }
+        }
+
+        return $this->render('front/account/change_password.html.twig', [
+            'form' => $form->createView(),
         ]);
     }
 }
