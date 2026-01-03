@@ -80,3 +80,11 @@ Suite au chargement des fixtures, vous pouvez utiliser ces comptes :
 ## 📸 Aperçu
 
 ![Page d'accueil de la Bibliothèque](public/images/screenshots/homepage.png)
+
+## 👨‍💻 Auteur
+
+Ce projet a été développé par **Sean Hardel**.
+
+* 🌍 **Mon Portfolio** : [Voir mon site](https://hardelsean.github.io/PortFolio/)
+* 💼 **LinkedIn** : [Sean Hardel](https://www.linkedin.com/in/sean-hardel-2b4201355/)
+* 🐙 **GitHub** : [@hardelSean](https://github.com/hardelSean)
