@@ -1,0 +1,13 @@
+/* --- Dashboard Specifics --- */
+
+/* Initial state for animations */
+.dashboard-header, 
+.dashboard-section-title, 
+.profile-card {
+    transform: translateY(20px);
+}
+
+/* Loan Items Animation Start State */
+.loan-item-anim {
+    transform: translateY(20px);
+}

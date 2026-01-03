@@ -1,0 +1,20 @@
+:root {
+    /* Palette de couleurs moderne */
+    --primary-color: #4f46e5; /* Indigo vibrant */
+    --primary-hover: #4338ca;
+    --secondary-color: #64748b;
+    --bg-body: #f8fafc; /* Gris très pâle bleuté */
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --card-bg: #ffffff;
+    
+    /* Ombres douces (Soft UI) */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    
+    /* Arrondis */
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-pill: 50px;
+}

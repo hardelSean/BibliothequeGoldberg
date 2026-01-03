@@ -1,0 +1,219 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Espace - Bibliothèque Goldberg{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    
+    <div class="row mb-5 align-items-end dashboard-header">
+        <div class="col-md-8">
+            <span class="badge bg-primary bg-opacity-10 text-primary mb-2 px-3 py-2 rounded-pill fw-bold">
+                <i class="fa-solid fa-user-astronaut me-2"></i>Espace Adhérent
+            </span>
+            <h1 class="display-5 fw-bold text-dark">
+                Bonjour, <span class="text-gradient">{{ app.user.firstName }}</span> 👋
+            </h1>
+            <p class="text-muted lead">Heureux de vous revoir. Voici ce qu'il se passe avec vos livres.</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <p class="text-muted mb-1 small">Date du jour</p>
+            <h5 class="fw-bold"><i class="fa-regular fa-calendar me-2 text-primary"></i>{{ 'now'|date('d F Y') }}</h5>
+        </div>
+    </div>
+
+    {% set activeLoansCount = 0 %}
+    {% set returnedLoansCount = 0 %}
+    {% for loan in app.user.loans %}
+        {% if loan.returnDate is null %}
+            {% set activeLoansCount = activeLoansCount + 1 %}
+        {% else %}
+            {% set returnedLoansCount = returnedLoansCount + 1 %}
+        {% endif %}
+    {% endfor %}
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 p-3 rounded-4 dashboard-card anim-card bg-white position-relative overflow-hidden">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle p-3">
+                            <i class="fa-solid fa-book-open fa-lg"></i>
+                        </div>
+                        <span class="badge bg-primary rounded-pill">En cours</span>
+                    </div>
+                    <h2 class="display-4 fw-bold mb-0">{{ activeLoansCount }}</h2>
+                    <p class="text-muted">Emprunts actifs</p>
+                </div>
+                <div class="position-absolute bottom-0 end-0 p-3 opacity-10">
+                    <i class="fa-solid fa-book-open fa-5x text-primary"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 p-3 rounded-4 dashboard-card anim-card bg-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="icon-box bg-success bg-opacity-10 text-success rounded-circle p-3">
+                            <i class="fa-solid fa-check fa-lg"></i>
+                        </div>
+                        <span class="badge bg-success rounded-pill">Terminés</span>
+                    </div>
+                    <h2 class="display-4 fw-bold mb-0">{{ returnedLoansCount }}</h2>
+                    <p class="text-muted">Livres rendus</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 p-3 rounded-4 dashboard-card anim-card bg-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="icon-box bg-warning bg-opacity-10 text-warning rounded-circle p-3">
+                            <i class="fa-solid fa-heart fa-lg"></i>
+                        </div>
+                        <span class="badge bg-warning text-dark rounded-pill">Favoris</span>
+                    </div>
+                    <h2 class="display-4 fw-bold mb-0">{{ app.user.favorites|length }}</h2>
+                    <p class="text-muted">Livres aimés</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-5">
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-4 dashboard-section-title">
+                <h3 class="fw-bold mb-0">📚 Vos lectures actuelles</h3>
+                <a href="{{ path('app_account_loans') }}" class="btn btn-sm btn-outline-primary rounded-pill">Voir l'historique</a>
+            </div>
+
+            <div class="d-flex flex-column gap-3">
+                {% set hasActiveLoans = false %}
+                
+                {% for loan in app.user.loans %}
+                    {% if loan.returnDate is null %}
+                        {% set hasActiveLoans = true %}
+                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden loan-item-anim">
+                            <div class="card-body p-0">
+                                <div class="row g-0 align-items-center">
+                                    <div class="col-2 col-md-1 bg-light d-flex align-items-center justify-content-center py-4">
+                                        <i class="fa-solid fa-book fa-xl text-secondary opacity-50"></i>
+                                    </div>
+                                    <div class="col-7 col-md-8 p-3">
+                                        <h5 class="fw-bold mb-1 text-truncate">{{ loan.book.title }}</h5>
+                                        <p class="text-muted small mb-0">
+                                            <i class="fa-solid fa-calendar-check me-1"></i> Emprunté le {{ loan.loanDate|date('d/m/Y') }}
+                                        </p>
+                                    </div>
+                                    <div class="col-3 col-md-3 p-3 text-end">
+                                        <a href="{{ path('app_loan_return', {'id': loan.id}) }}" 
+                                           class="btn btn-primary rounded-pill btn-sm px-3 shadow-sm"
+                                           onclick="return confirm('Rendre ce livre ?')">
+                                            Rendre
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+
+                {% if not hasActiveLoans %}
+                    <div class="text-center py-5 bg-light rounded-4 border border-dashed dashboard-section-title">
+                        <div class="mb-3">
+                            <i class="fa-solid fa-mug-hot fa-3x text-muted opacity-50"></i>
+                        </div>
+                        <h4 class="fw-bold text-muted">Aucun livre en cours</h4>
+                        <p class="text-muted mb-4">Votre table de chevet est vide.</p>
+                        <a href="{{ path('app_home') }}" class="btn btn-primary rounded-pill px-4">
+                            Explorer le catalogue
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-4 profile-card position-sticky" style="top: 100px;">
+                <div class="text-center mb-4">
+                    <div class="avatar-circle mx-auto mb-3" style="width: 80px; height: 80px; font-size: 2rem;">
+                        {{ app.user.firstName|first|upper }}
+                    </div>
+                    <h4 class="fw-bold mb-0">{{ app.user.firstName }} {{ app.user.lastName }}</h4>
+                    <p class="text-muted small">{{ app.user.email }}</p>
+                    <span class="badge bg-light text-dark border rounded-pill px-3 py-1 mt-2">
+                        <i class="fa-solid fa-crown text-warning me-1"></i>Adhérent
+                    </span>
+                </div>
+
+                <hr class="my-4 opacity-10">
+
+                <h6 class="fw-bold text-uppercase text-muted small mb-3">Menu Rapide</h6>
+                <div class="d-grid gap-2">
+                    <a href="{{ path('app_home') }}" class="btn btn-light text-start rounded-3 p-3 btn-hover-effect">
+                        <i class="fa-solid fa-magnifying-glass me-3 text-primary"></i>Rechercher un livre
+                    </a>
+                    <a href="{{ path('app_account_loans') }}" class="btn btn-light text-start rounded-3 p-3 btn-hover-effect">
+                        <i class="fa-solid fa-list-check me-3 text-primary"></i>Historique complet
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", (event) => {
+        // VÉRIFICATION : Si GSAP n'est pas là, on arrête TOUT de suite.
+        // Comme on a enlevé les "opacity-0" du HTML, le site restera visible.
+        if (typeof gsap === 'undefined') {
+            console.error("GSAP n'est pas chargé.");
+            return;
+        }
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Maintenant, c'est le JS qui cache les éléments au début
+        // (Uniquement si le JS fonctionne !)
+        const elementsToAnimate = ".dashboard-header, .anim-card, .dashboard-section-title, .loan-item-anim, .profile-card";
+        gsap.set(elementsToAnimate, { y: 20, opacity: 0 });
+
+        const tl = gsap.timeline();
+
+        // 1. Header
+        tl.to(".dashboard-header", { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" })
+        
+        // 2. Cartes Stats
+          .to(".anim-card", { 
+              y: 0, 
+              opacity: 1, 
+              duration: 0.6, 
+              stagger: 0.1,
+              ease: "back.out(1.7)" 
+          }, "-=0.4");
+
+        // 3. Titres et Profil
+        gsap.to(".dashboard-section-title, .profile-card", {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            stagger: 0.1,
+            ease: "power2.out",
+            delay: 0.3
+        });
+
+        // 4. Liste Emprunts
+        gsap.to(".loan-item-anim", {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: "power2.out",
+            delay: 0.6
+        });
+    });
+</script>
+{% endblock %}

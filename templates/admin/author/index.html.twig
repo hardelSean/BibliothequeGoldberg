@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des Auteurs{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">✒️ Gestion des Auteurs</h2>
+        <a href="{{ path('app_admin_author_new') }}" class="btn btn-primary rounded-pill shadow-sm">
+            <i class="fa-solid fa-plus me-2"></i>Ajouter un auteur
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="py-3 ps-4">ID</th>
+                        <th class="py-3">Nom Complet</th>
+                        <th class="py-3">Livres en catalogue</th>
+                        <th class="py-3 text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for author in authors %}
+                        <tr>
+                            <td class="ps-4 text-muted">#{{ author.id }}</td>
+                            <td class="fw-bold">{{ author.firstName }} {{ author.lastName|upper }}</td>
+                            <td>
+                                <span class="badge bg-info bg-opacity-10 text-info">
+                                    {{ author.books|length }} livre(s)
+                                </span>
+                            </td>
+                            <td class="text-end pe-4">
+                                <a href="{{ path('app_admin_author_edit', {'id': author.id}) }}" class="btn btn-sm btn-light text-primary rounded-circle" title="Modifier">
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+                                <form method="post" action="{{ path('app_admin_author_delete', {'id': author.id}) }}" class="d-inline-block" onsubmit="return confirm('Supprimer cet auteur ? Attention, cela peut affecter les livres liés.');">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ author.id) }}">
+                                    <button class="btn btn-sm btn-light text-danger rounded-circle">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center py-5 text-muted">Aucun auteur trouvé.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

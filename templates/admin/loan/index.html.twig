@@ -1,0 +1,81 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des Prêts{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <h2 class="fw-bold mb-4">📋 Gestion des Prêts</h2>
+
+    <div class="card border-0 shadow-sm rounded-4 mb-5">
+        <div class="card-header bg-white p-4 border-bottom">
+            <h5 class="fw-bold text-primary mb-0">
+                <i class="fa-solid fa-hourglass-half me-2"></i>En cours ({{ activeLoans|length }})
+            </h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">Livre</th>
+                        <th>Emprunteur</th>
+                        <th>Date de sortie</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for loan in activeLoans %}
+                        <tr>
+                            <td class="ps-4 fw-bold">{{ loan.book.title }}</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar-circle bg-secondary text-white small me-2" style="width: 28px; height: 28px;">
+                                        {{ loan.borrower.firstName|first }}
+                                    </div>
+                                    {{ loan.borrower.fullName }}
+                                </div>
+                                <small class="text-muted">{{ loan.borrower.email }}</small>
+                            </td>
+                            <td>{{ loan.loanDate|date('d/m/Y') }}</td>
+                            <td>
+                                <a href="{{ path('app_admin_loan_return', {'id': loan.id}) }}" 
+                                   class="btn btn-sm btn-success rounded-pill text-white"
+                                   onclick="return confirm('Confirmer que le livre a été rapporté ?')">
+                                    <i class="fa-solid fa-check me-1"></i>Valider retour
+                                </a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="4" class="text-center py-4 text-muted">Aucun prêt en cours.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <h5 class="fw-bold text-muted mb-3 ps-2">Historique récent</h5>
+    <div class="card border-0 shadow-sm rounded-4 opacity-75">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">Livre</th>
+                        <th>Emprunteur</th>
+                        <th>Sortie</th>
+                        <th>Retour</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for loan in historyLoans %}
+                        <tr>
+                            <td class="ps-4">{{ loan.book.title }}</td>
+                            <td>{{ loan.borrower.fullName }}</td>
+                            <td>{{ loan.loanDate|date('d/m/Y') }}</td>
+                            <td class="text-success fw-bold">{{ loan.returnDate|date('d/m/Y') }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -65,4 +65,15 @@ class BookRepository extends ServiceEntityRepository
         return $qb->getQuery()->getResult();
     }
 
+    public function searchByTerm(string $term): array
+    {
+        return $this->createQueryBuilder('b')
+            ->leftJoin('b.author', 'a') // Jointure pour chercher aussi dans le nom de l'auteur
+            ->andWhere('b.title LIKE :term OR a.lastName LIKE :term OR a.firstName LIKE :term')
+            ->setParameter('term', '%' . $term . '%')
+            ->orderBy('b.title', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
 }

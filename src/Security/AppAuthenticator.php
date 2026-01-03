@@ -59,7 +59,7 @@ class AppAuthenticator extends AbstractLoginFormAuthenticator
         }
 
         if (in_array('ROLE_ADHERENT', $user->getRoles(), true)) {
-            return new RedirectResponse($this->urlGenerator->generate('app_adherent_dashboard'));
+            return new RedirectResponse($this->urlGenerator->generate('app_account_dashboard'));
         }
 
         // Par défaut, rediriger vers login ou une page d’erreur

@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau Livre{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <h3 class="fw-bold mb-4">Ajouter un livre</h3>
+                {% include 'admin/book/_form.html.twig' %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,183 +1,205 @@
 {% extends 'base.html.twig' %}
+
 {% block title %}Accueil - Bibliothèque Goldberg{% endblock %}
 
 {% block body %}
-<body class="library-theme">
-    <section class="hero-header">
-        <h1>📚 Bienvenue à la Bibliothèque Goldberg</h1>
-        <p>Explorez des milliers de livres, découvrez des auteurs passionnants et participez à nos événements culturels</p>
-        {% if not app.user %}
-            <div class="hero-actions">
-                <a href="{{ path('app_register') }}" class="btn btn-library-primary btn-lg">
-                    ✨ Créer un compte
-                </a>
-                <a href="{{ path('app_login') }}" class="btn btn-outline-library btn-lg">
-                    🔑 Se connecter
-                </a>
-            </div>
-        {% endif %}
-    </section>
+<section class="hero-section d-flex align-items-center position-relative overflow-hidden">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
 
-    <div class="container py-4">
-        <!-- Stats de la bibliothèque -->
-        <div class="row stats-row">
-            <div class="col-md-3">
-                <div class="stats-card">
-                    <div class="stats-number">12,500+</div>
-                    <div class="stats-label">📖 Livres disponibles</div>
+    <div class="container position-relative z-2">
+        <div class="row align-items-center">
+            <div class="col-lg-6 hero-text"> 
+                <span class="badge bg-light text-primary rounded-pill px-3 py-2 mb-3 fw-bold shadow-sm">
+                    🚀 La culture à portée de main
+                </span>
+                <h1 class="display-3 fw-bold mb-4 leading-tight">
+                    Explorez un univers de <span class="text-gradient">connaissances.</span>
+                </h1>
+                <p class="lead text-muted mb-5">
+                    Rejoignez la Bibliothèque Goldberg et accédez à une collection exceptionnelle de romans, d'ouvrages scientifiques et d'art. Une expérience de lecture réinventée.
+                </p>
+
+                <div class="bg-white p-2 rounded-pill shadow-lg d-flex align-items-center mb-4" style="max-width: 450px;">
+                    <i class="fa-solid fa-search text-muted ms-3 me-2"></i>
+                    <form action="{{ path('app_catalog_index') }}" method="get" class="w-100 d-flex">
+                        <input type="text" name="q" class="form-control border-0 shadow-none" placeholder="Quel livre cherchez-vous ?">
+                        <button type="submit" class="btn btn-primary rounded-pill px-4">Chercher</button>
+                    </form>
                 </div>
-            </div>
-            <div class="col-md-3">
-                <div class="stats-card">
-                    <div class="stats-number">2,500+</div>
-                    <div class="stats-label">📚 Romans</div>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="stats-card">
-                    <div class="stats-number">900+</div>
-                    <div class="stats-label">🎨 Ouvrages d'art</div>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="stats-card">
-                    <div class="stats-number">1,200+</div>
-                    <div class="stats-label">👥 Adhérents actifs</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Section Catégories -->
-        <div class="categories-section">
-            <h2 class="section-title">📋 Nos principales catégories</h2>
-            
-            <div class="table-responsive">
-                <div class="categories-grid">
-                    <div class="category-card-modern">
-                        <div class="category-header">
-                            <span class="category-icon">📖</span>
-                            <h3>Fiction</h3>
-                        </div>
-                        <p>Plongez dans plus de 2500 romans captivants, des classiques aux nouveautés.</p>
-                        {% if app.user and is_granted('ROLE_ADHERENT') %}
-                            <div class="category-actions">
-                                <a href="{{ path('app_adherent_dashboard') }}" class="btn btn-sm btn-library-primary">
-                                    👁️ Explorer 
-                                </a>
-                                <span class="category-count">2,500+ livres</span>
-                            </div>
-                        {% endif %}
-                    </div>
-
-                    <div class="category-card-modern">
-                        <div class="category-header">
-                            <span class="category-icon">🔬</span>
-                            <h3>Sciences</h3>
-                        </div>
-                        <p>Explorez les découvertes scientifiques récentes et les grands mystères de l'univers.</p>
-                        {% if app.user and is_granted('ROLE_ADHERENT') %}
-                            <div class="category-actions">
-                                <a href="{{ path('app_adherent_dashboard') }}" class="btn btn-sm btn-library-primary">
-                                    👁️ Explorer
-                                </a>
-                                <span class="category-count">1,800+ livres</span>
-                            </div>
-                        {% endif %}
-                    </div>
-
-                    <div class="category-card-modern">
-                        <div class="category-header">
-                            <span class="category-icon">🏛️</span>
-                            <h3>Histoire</h3>
-                        </div>
-                        <p>Voyagez à travers le temps avec nos livres d'histoire, de l'Antiquité à nos jours.</p>
-                        {% if app.user and is_granted('ROLE_ADHERENT') %}
-                            <div class="category-actions">
-                                <a href="{{ path('app_adherent_dashboard') }}" class="btn btn-sm btn-library-primary">
-                                    👁️ Explorer
-                                </a>
-                                <span class="category-count">1,200+ livres</span>
-                            </div>
-                        {% endif %}
-                    </div>
-
-                    <div class="category-card-modern">
-                        <div class="category-header">
-                            <span class="category-icon">🎨</span>
-                            <h3>Arts</h3>
-                        </div>
-                        <p>Admirez la beauté avec plus de 900 ouvrages d'art, photographie et créativité.</p>
-                        {% if app.user and is_granted('ROLE_ADHERENT') %}
-                            <div class="category-actions">
-                                <a href="{{ path('app_adherent_dashboard') }}" class="btn btn-sm btn-library-primary">
-                                    👁️ Explorer
-                                </a>
-                                <span class="category-count">900+ livres</span>
-                            </div>
-                        {% endif %}
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Section Avantages -->
-        <div class="info-section">
-            <h2 class="section-title">⚡ Pourquoi choisir la Bibliothèque Goldberg ?</h2>
-            
-            <div class="avantages-grid">
-                <div class="avantage-card">
-                    <div class="avantage-icon">📚</div>
-                    <h4>Collection exceptionnelle</h4>
-                    <p>Plus de 12,500 ouvrages dans tous les domaines, constamment enrichie.</p>
-                </div>
-
-                <div class="avantage-card">
-                    <div class="avantage-icon">🎭</div>
-                    <h4>Événements culturels</h4>
-                    <p>Rencontres d'auteurs, clubs de lecture et ateliers créatifs réguliers.</p>
-                </div>
-
-                <div class="avantage-card">
-                    <div class="avantage-icon">💫</div>
-                    <h4>Expérience personnalisée</h4>
-                    <p>Favoris, recommandations et suivi de vos emprunts en temps réel.</p>
-                </div>
-
-                <div class="avantage-card">
-                    <div class="avantage-icon">👥</div>
-                    <h4>Communauté passionnée</h4>
-                    <p>Échangez avec d'autres lecteurs et découvrez de nouveaux horizons.</p>
-                </div>
-            </div>
-
-            {% if not app.user %}
-                <div class="cta-section">
-                    <h3>Prêt à commencer votre aventure littéraire ?</h3>
-                    <div class="cta-buttons">
-                        <a href="{{ path('app_register') }}" class="btn btn-library-primary btn-lg">
-                            🚀 Créer mon compte
+                
+                <div class="d-flex gap-3">
+                    {% if not app.user %}
+                        <a href="{{ path('app_register') }}" class="btn btn-primary btn-lg rounded-pill shadow-lg px-5">Commencer</a>
+                        <a href="{{ path('app_login') }}" class="btn btn-outline-secondary btn-lg rounded-pill px-4">Se connecter</a>
+                    {% else %}
+                        <a href="{{ path('app_catalog_index') }}" class="btn btn-primary btn-lg rounded-pill shadow-lg px-5">
+                            <i class="fa-solid fa-compass me-2"></i>Accéder au catalogue
                         </a>
-                        <a href="{{ path('app_login') }}" class="btn btn-outline-library btn-lg">
-                            🔐 J'ai déjà un compte
-                        </a>
-                    </div>
-                </div>
-            {% else %}
-                <div class="cta-section">
-                    <h3>Bon retour {{ app.user.firstName }} !</h3>
-                    {% if app.user and is_granted('ROLE_ADHERENT') %}
-                        <div class="cta-buttons">
-                            <a href="{{ path('app_adherent_dashboard') }}" class="btn btn-library-primary btn-lg">
-                                🔍 Explorer le catalogue
-                            </a>
-                            <a href="{{ path('app_adherent_emprunts') }}" class="btn btn-outline-library btn-lg">
-                                📋 Mes emprunts
-                            </a>
-                        </div>
                     {% endif %}
+                </div>
+            </div>
+            
+            <div class="col-lg-6 mt-5 mt-lg-0 hero-image">
+                <img src="https://img.freepik.com/free-vector/library-concept-illustration_114360-2720.jpg?w=996" 
+                     alt="Lecture" 
+                     class="img-fluid rounded-4 shadow-lg floating-animation">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white border-bottom border-top">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-md-4 stats-item"> <div class="p-4 rounded-4 bg-light h-100 border-0">
+                    <i class="fa-solid fa-book-journal-whills text-primary fa-2x mb-3"></i>
+                    <h3 class="display-5 fw-bold text-dark counter" data-target="{{ bookCount }}">0</h3>
+                    <p class="text-muted mb-0">Livres Disponibles</p>
+                </div>
+            </div>
+            <div class="col-md-4 stats-item">
+                <div class="p-4 rounded-4 bg-light h-100 border-0">
+                    <i class="fa-solid fa-users text-primary fa-2x mb-3"></i>
+                    <h3 class="display-5 fw-bold text-dark counter" data-target="{{ userCount }}">0</h3>
+                    <p class="text-muted mb-0">Lecteurs Actifs</p>
+                </div>
+            </div>
+            <div class="col-md-4 stats-item">
+                <div class="p-4 rounded-4 bg-light h-100 border-0">
+                    <i class="fa-solid fa-star text-primary fa-2x mb-3"></i>
+                    <h3 class="display-5 fw-bold text-dark counter" data-target="4.9">0</h3>
+                    <p class="text-muted mb-0">Note Moyenne</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-6 section-books">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-5">
+            <div>
+                <h2 class="fw-bold mb-2">🔥 Derniers Ajouts</h2>
+                <p class="text-muted">Découvrez les pépites fraîchement arrivées dans nos rayons.</p>
+            </div>
+            <a href="{{ path('app_catalog_index') }}" class="btn btn-outline-primary rounded-pill">Tout voir</a>
+        </div>
+
+        <div class="row g-4">
+            {# On vérifie si la variable existe et n'est pas vide #}
+            {% if latestBooks is defined and latestBooks|length > 0 %}
+                {% for book in latestBooks %}
+                    <div class="col-md-4">
+                        <div class="card card-book h-100 border-0 shadow-sm book-card-anim">
+                            <div class="bg-light d-flex align-items-center justify-content-center" style="height: 220px; background: linear-gradient(45deg, #eef2f3, #8e9eab);">
+                                <i class="fa-solid fa-book-open fa-3x text-secondary opacity-50"></i>
+                            </div>
+                            
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="badge-genre">{{ book.genre.name|default('Général') }}</span>
+                                    <small class="text-muted">{{ book.publicationDate|date('Y') }}</small>
+                                </div>
+                                <h5 class="card-title fw-bold text-truncate">{{ book.title }}</h5>
+                                <p class="card-text text-muted small mb-3">{{ book.author.fullName|default('Auteur Inconnu') }}</p>
+                                
+                                <div class="mt-auto d-grid gap-2">
+                                    <a href="{{ path('app_catalog_show', {'id': book.id}) }}" class="btn btn-light rounded-pill btn-sm text-muted">
+                                        Voir détails
+                                    </a>
+                                    {% if app.user and is_granted('ROLE_ADHERENT') and book.availableCopies > 0 %}
+                                        <a href="{{ path('app_loan_create', {'id': book.id}) }}" class="btn btn-primary rounded-pill btn-sm">
+                                            Emprunter
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 text-center py-5">
+                    <div class="p-5 bg-light rounded-4">
+                        <i class="fa-solid fa-box-open fa-3x text-muted mb-3"></i>
+                        <h4>Aucun livre trouvé</h4>
+                        <p class="text-muted">La base de données semble vide ou la connexion ne se fait pas.</p>
+                    </div>
                 </div>
             {% endif %}
         </div>
     </div>
-</body>
+</section>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", (event) => {
+        // Sécurité : Si GSAP ne charge pas, on force l'affichage
+        if (typeof gsap === 'undefined') {
+            console.error("GSAP non chargé");
+            return;
+        }
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. Animation Hero
+        const tl = gsap.timeline();
+        tl.from(".hero-text", { y: 30, opacity: 0, duration: 1, ease: "power3.out" })
+          .from(".hero-image", { x: 30, opacity: 0, duration: 1, ease: "power3.out" }, "-=0.5");
+
+        // 2. Animation des Livres (Batch)
+        ScrollTrigger.batch(".book-card-anim", {
+            start: "top bottom", 
+            onEnter: batch => gsap.to(batch, {
+                opacity: 1, 
+                y: 0, 
+                stagger: 0.15, 
+                duration: 0.8, 
+                ease: "power3.out"
+            }),
+        });
+        
+        // Initialisation cachée pour animation
+        gsap.set(".book-card-anim", { y: 50, opacity: 0 });
+
+        // 3. Animation Stats
+        gsap.from(".stats-item", {
+            scrollTrigger: { 
+                trigger: ".stats-item", 
+                start: "top 90%" 
+            },
+            y: 30,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.2
+        });
+
+        // 4. Compteurs
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            const duration = 2000; 
+            const increment = target / (duration / 16); 
+
+            let current = 0;
+            const updateCounter = () => {
+                current += increment;
+                if (current < target) {
+                    counter.innerText = Math.ceil(current);
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    counter.innerText = target;
+                }
+            };
+            
+            ScrollTrigger.create({
+                trigger: counter,
+                start: "top 95%",
+                onEnter: updateCounter,
+                once: true
+            });
+        });
+    });
+</script>
 {% endblock %}

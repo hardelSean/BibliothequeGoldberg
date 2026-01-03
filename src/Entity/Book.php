@@ -5,7 +5,9 @@ namespace App\Entity;
 use App\Repository\BookRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use App\Entity\User;
 
 #[ORM\Entity(repositoryClass: BookRepository::class)]
 class Book
@@ -18,24 +20,31 @@ class Book
     #[ORM\Column(length: 255)]
     private ?string $title = null;
 
-    #[ORM\Column(type: 'datetime')]
-    private ?\DateTime $publicationDate = null;
+    // --- AJOUTS RÉCENTS (ISBN, Description, Date) ---
 
-    #[ORM\Column(length: 255, unique: true)]
+    #[ORM\Column(length: 255, nullable: true)]
     private ?string $isbn = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $description = null;
+
+    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    private ?\DateTimeInterface $publicationDate = null;
+
+    // ------------------------------------------------
 
     #[ORM\Column]
     private ?int $availableCopies = null;
 
     #[ORM\ManyToOne(inversedBy: 'books')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Genre $genre = null;
+    private ?Author $author = null;
 
     #[ORM\ManyToOne(inversedBy: 'books')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Author $author = null;
+    private ?Genre $genre = null;
 
-    #[ORM\OneToMany(targetEntity: Loan::class, mappedBy: 'book')]
+    #[ORM\OneToMany(mappedBy: 'book', targetEntity: Loan::class)]
     private Collection $loans;
 
     #[ORM\ManyToMany(targetEntity: User::class, mappedBy: 'favorites')]
@@ -44,7 +53,9 @@ class Book
     public function __construct()
     {
         $this->loans = new ArrayCollection();
+        // Valeur par défaut pour éviter les erreurs si on oublie de le définir
         $this->favoritedBy = new ArrayCollection();
+        $this->availableCopies = 1; 
     }
 
     public function getId(): ?int
@@ -60,30 +71,49 @@ class Book
     public function setTitle(string $title): static
     {
         $this->title = $title;
+
         return $this;
     }
 
-    public function getPublicationDate(): ?\DateTime
-    {
-        return $this->publicationDate;
-    }
-
-    public function setPublicationDate(\DateTime $publicationDate): static
-    {
-        $this->publicationDate = $publicationDate;
-        return $this;
-    }
+    // --- GETTERS & SETTERS POUR LES NOUVEAUX CHAMPS ---
 
     public function getIsbn(): ?string
     {
         return $this->isbn;
     }
 
-    public function setIsbn(string $isbn): static
+    public function setIsbn(?string $isbn): static
     {
         $this->isbn = $isbn;
+
         return $this;
     }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(?string $description): static
+    {
+        $this->description = $description;
+
+        return $this;
+    }
+
+    public function getPublicationDate(): ?\DateTimeInterface
+    {
+        return $this->publicationDate;
+    }
+
+    public function setPublicationDate(?\DateTimeInterface $publicationDate): static
+    {
+        $this->publicationDate = $publicationDate;
+
+        return $this;
+    }
+
+    // --------------------------------------------------
 
     public function getAvailableCopies(): ?int
     {
@@ -93,17 +123,7 @@ class Book
     public function setAvailableCopies(int $availableCopies): static
     {
         $this->availableCopies = $availableCopies;
-        return $this;
-    }
 
-    public function getGenre(): ?Genre
-    {
-        return $this->genre;
-    }
-
-    public function setGenre(?Genre $genre): static
-    {
-        $this->genre = $genre;
         return $this;
     }
 
@@ -115,6 +135,19 @@ class Book
     public function setAuthor(?Author $author): static
     {
         $this->author = $author;
+
+        return $this;
+    }
+
+    public function getGenre(): ?Genre
+    {
+        return $this->genre;
+    }
+
+    public function setGenre(?Genre $genre): static
+    {
+        $this->genre = $genre;
+
         return $this;
     }
 
@@ -132,16 +165,19 @@ class Book
             $this->loans->add($loan);
             $loan->setBook($this);
         }
+
         return $this;
     }
 
     public function removeLoan(Loan $loan): static
     {
         if ($this->loans->removeElement($loan)) {
+            // set the owning side to null (unless already changed)
             if ($loan->getBook() === $this) {
                 $loan->setBook(null);
             }
         }
+
         return $this;
     }
 
@@ -157,16 +193,18 @@ class Book
     {
         if (!$this->favoritedBy->contains($user)) {
             $this->favoritedBy->add($user);
-            $user->addFavorite($this);
+            $user->addFavorite($this); // Synchronise l'autre côté
         }
+
         return $this;
     }
 
     public function removeFavoritedBy(User $user): static
     {
         if ($this->favoritedBy->removeElement($user)) {
-            $user->removeFavorite($this);
+            $user->removeFavorite($this); // Synchronise l'autre côté
         }
+
         return $this;
     }
 }

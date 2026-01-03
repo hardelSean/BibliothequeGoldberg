@@ -1,0 +1,97 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Profil - Bibliothèque Goldberg{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+            
+            <div class="d-flex align-items-center justify-content-between mb-5 anim-header">
+                <div>
+                    <a href="{{ is_granted('ROLE_ADMIN') ? path('app_admin_dashboard') : path('app_account_dashboard') }}" 
+                        class="btn btn-link text-muted ps-0 text-decoration-none mb-2">
+                        <i class="fa-solid fa-arrow-left me-2"></i>
+                        Retour au tableau de bord
+                    </a>
+                    <h1 class="fw-bold">👤 Mon Profil</h1>
+                    <p class="text-muted">Mettez à jour vos informations personnelles.</p>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden bg-white anim-card position-relative">
+                
+                <div class="position-absolute top-0 end-0 p-5 bg-primary bg-opacity-10 rounded-circle translate-middle" style="width: 200px; height: 200px; filter: blur(40px);"></div>
+
+                <div class="card-body p-5 position-relative z-1">
+                    
+                    {{ form_start(form) }}
+                        
+                        <div class="row g-4">
+                            <div class="col-12 text-center mb-3">
+                                <div class="avatar-circle bg-primary text-white fs-2 mx-auto mb-3" style="width: 80px; height: 80px;">
+                                    {{ app.user.firstName|first|upper }}
+                                </div>
+                                <span class="badge bg-light text-primary border rounded-pill px-3">
+                                    {{ app.user.roles|join(' / ') }}
+                                </span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small fw-bold ms-2">Prénom</label>
+                                {{ form_widget(form.firstName, {'attr': {'class': 'form-control bg-light border-0 rounded-pill py-2'}}) }}
+                                <div class="text-danger small">{{ form_errors(form.firstName) }}</div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small fw-bold ms-2">Nom</label>
+                                {{ form_widget(form.lastName, {'attr': {'class': 'form-control bg-light border-0 rounded-pill py-2'}}) }}
+                                <div class="text-danger small">{{ form_errors(form.lastName) }}</div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label text-muted small fw-bold ms-2">Email</label>
+                                {{ form_widget(form.email, {'attr': {'class': 'form-control bg-light border-0 rounded-pill py-2'}}) }}
+                                <div class="text-danger small">{{ form_errors(form.email) }}</div>
+                            </div>
+
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-primary rounded-pill w-100 py-2 fw-bold shadow-sm">
+                                    Enregistrer les modifications
+                                </button>
+                            </div>
+                        </div>
+
+                    {{ form_end(form) }}
+
+                    <hr class="my-4 border-light">
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="fw-bold mb-1">Sécurité</h6>
+                            <p class="text-muted small mb-0">Besoin de changer votre mot de passe ?</p>
+                        </div>
+                        <button class="btn btn-outline-secondary rounded-pill btn-sm" disabled>
+                            <i class="fa-solid fa-key me-2"></i>Modifier mot de passe
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", (event) => {
+        if (typeof gsap !== 'undefined') {
+            gsap.from(".anim-header", { y: -20, opacity: 0, duration: 0.8, ease: "power3.out" });
+            gsap.from(".anim-card", { y: 30, opacity: 0, duration: 0.8, ease: "power3.out", delay: 0.2 });
+        }
+    });
+</script>
+{% endblock %}

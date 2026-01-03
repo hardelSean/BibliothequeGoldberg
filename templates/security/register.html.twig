@@ -1,0 +1,126 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription - Bibliothèque Goldberg{% endblock %}
+
+{% block body %}
+<div class="container d-flex align-items-center justify-content-center min-vh-100 position-relative overflow-hidden py-5">
+    
+    <div class="blob blob-1" style="top: 10%; right: -5%; width: 600px; height: 600px; opacity: 0.4;"></div>
+    <div class="blob blob-2" style="bottom: 5%; left: -10%; width: 500px; height: 500px; opacity: 0.4;"></div>
+
+    <div class="row w-100 justify-content-center position-relative z-2">
+        <div class="col-md-7 col-lg-6 col-xl-5">
+            
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden bg-white anim-card">
+                <div class="card-body p-5">
+                    
+                    <div class="text-center mb-4">
+                        <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle mx-auto mb-3" style="width: 64px; height: 64px;">
+                            <i class="fa-solid fa-user-plus fa-2x"></i>
+                        </div>
+                        <h2 class="fw-bold font-heading">Rejoignez-nous</h2>
+                        <p class="text-muted">Commencez votre aventure littéraire dès aujourd'hui.</p>
+                    </div>
+
+                    {{ form_start(registrationForm, {'attr': {'class': 'needs-validation'}}) }}
+                        
+                        {% if form_errors(registrationForm) %}
+                            <div class="alert alert-danger rounded-3 border-0 bg-danger bg-opacity-10 text-danger">
+                                {{ form_errors(registrationForm) }}
+                            </div>
+                        {% endif %}
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small fw-bold ms-2">Prénom</label>
+                                {{ form_widget(registrationForm.firstName, {
+                                    'attr': {'class': 'form-control bg-light border-0 rounded-pill py-2', 'placeholder': 'Jean'}
+                                }) }}
+                                <div class="text-danger small ms-2">{{ form_errors(registrationForm.firstName) }}</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small fw-bold ms-2">Nom</label>
+                                {{ form_widget(registrationForm.lastName, {
+                                    'attr': {'class': 'form-control bg-light border-0 rounded-pill py-2', 'placeholder': 'Dupont'}
+                                }) }}
+                                <div class="text-danger small ms-2">{{ form_errors(registrationForm.lastName) }}</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-muted small fw-bold ms-2">Email</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0 rounded-start-pill ps-3">
+                                    <i class="fa-solid fa-at text-muted"></i>
+                                </span>
+                                {{ form_widget(registrationForm.email, {
+                                    'attr': {'class': 'form-control bg-light border-0 rounded-end-pill py-2', 'placeholder': 'jean.dupont@email.com'}
+                                }) }}
+                            </div>
+                            <div class="text-danger small ms-2">{{ form_errors(registrationForm.email) }}</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label text-muted small fw-bold ms-2">Mot de passe</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0 rounded-start-pill ps-3">
+                                    <i class="fa-solid fa-key text-muted"></i>
+                                </span>
+                                {{ form_widget(registrationForm.plainPassword, {
+                                    'attr': {'class': 'form-control bg-light border-0 rounded-end-pill py-2', 'placeholder': 'Minimum 6 caractères'}
+                                }) }}
+                            </div>
+                            <div class="text-danger small ms-2">{{ form_errors(registrationForm.plainPassword) }}</div>
+                        </div>
+
+                        <div class="mb-4 form-check ms-2">
+                            {{ form_widget(registrationForm.agreeTerms, {'attr': {'class': 'form-check-input'}}) }}
+                            <label class="form-check-label small text-muted" for="{{ registrationForm.agreeTerms.vars.id }}">
+                                J'accepte les <a href="#" class="text-primary text-decoration-none">conditions générales d'utilisation</a>
+                            </label>
+                            <div class="text-danger small">{{ form_errors(registrationForm.agreeTerms) }}</div>
+                        </div>
+
+                        <div class="d-grid mb-4">
+                            <button class="btn btn-primary rounded-pill py-2 fw-bold shadow-sm btn-hover-scale" type="submit">
+                                Créer mon compte
+                            </button>
+                        </div>
+
+                        <div class="text-center">
+                            <p class="text-muted small mb-0">
+                                Déjà inscrit ? 
+                                <a href="{{ path('app_login') }}" class="text-primary fw-bold text-decoration-none">Se connecter</a>
+                            </p>
+                        </div>
+
+                    {{ form_end(registrationForm) }}
+                </div>
+            </div>
+            
+            <div class="text-center mt-4 anim-card">
+                <a href="{{ path('app_home') }}" class="text-muted text-decoration-none small">
+                    <i class="fa-solid fa-arrow-left me-1"></i> Retour à l'accueil
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", (event) => {
+        if (typeof gsap !== 'undefined') {
+            gsap.from(".anim-card", {
+                y: 30,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.2,
+                ease: "power3.out"
+            });
+        }
+    });
+</script>
+{% endblock %}

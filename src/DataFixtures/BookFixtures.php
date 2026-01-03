@@ -14,7 +14,7 @@ class BookFixtures extends Fixture implements DependentFixtureInterface
 {
     public function load(ObjectManager $manager): void
     {
-        // On garde le locale français pour avoir des titres de livres en français
+        // On garde le locale français pour avoir des titres et descriptions en français
         $faker = Factory::create('fr_FR');
 
         // Liste des genres (doit correspondre à ce qui est créé dans GenreFixtures)
@@ -23,25 +23,25 @@ class BookFixtures extends Fixture implements DependentFixtureInterface
         for ($i = 0; $i < 50; $i++) {
             $book = new Book();
             
-            // --- 1. Titre et ISBN ---
-            $book->setTitle($faker->sentence(3, true)); // Ancien setTitre
+            // --- 1. Titre, ISBN et DESCRIPTION ---
+            $book->setTitle($faker->sentence(3, true));
             $book->setIsbn($faker->isbn13());
+            
+            // Ajout de la description (environ 3 paragraphes pour faire un résumé réaliste)
+            $book->setDescription($faker->paragraph(3)); 
 
             // --- 2. Dates et Exemplaires ---
-            $book->setPublicationDate($faker->dateTimeBetween('-75 years', 'now')); // Ancien setDatePublication
-            $book->setAvailableCopies($faker->numberBetween(1, 10)); // Ancien setNbExemplairesDispo
+            $book->setPublicationDate($faker->dateTimeBetween('-75 years', 'now'));
+            $book->setAvailableCopies($faker->numberBetween(1, 10));
 
             // --- 3. Relation Author (ManyToOne) ---
-            // On choisit un index au hasard entre 0 et 9 (selon ton AuthorFixtures)
             $randomIndex = $faker->numberBetween(0, 9);
             
             /** @var Author $author */
-            // On récupère la référence créée dans AuthorFixtures
             $author = $this->getReference('author_' . $randomIndex, Author::class);
             $book->setAuthor($author);
 
             // --- 4. Relation Genre (ManyToOne) ---
-            // On prend un nom au hasard pour reconstruire la clé de référence (ex: 'genre_roman')
             $randomGenreName = $faker->randomElement($genreNames);
             $genreReferenceKey = 'genre_' . strtolower(str_replace(' ', '-', $randomGenreName));
             
@@ -51,8 +51,6 @@ class BookFixtures extends Fixture implements DependentFixtureInterface
 
             $manager->persist($book);
 
-            // On crée une référence pour pouvoir créer des Emprunts (Loans) plus tard
-            // IMPORTANT : j'ai renommé 'livre_' en 'book_' pour la cohérence
             $this->addReference('book_' . $i, $book);
         }
 

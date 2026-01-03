@@ -1,0 +1,57 @@
+{{ form_start(form) }}
+    
+    <div class="row g-3">
+        <div class="col-md-8">
+            <div class="form-floating mb-3">
+                {{ form_widget(form.title, {'attr': {'class': 'form-control', 'placeholder': 'Titre'}}) }}
+                {{ form_label(form.title) }}
+                <div class="text-danger small">{{ form_errors(form.title) }}</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+             <div class="form-floating mb-3">
+                {{ form_widget(form.isbn, {'attr': {'class': 'form-control', 'placeholder': 'ISBN'}}) }}
+                {{ form_label(form.isbn) }}
+            </div>
+        </div>
+
+        <div class="col-md-6">
+             <div class="form-floating mb-3">
+                {{ form_widget(form.author, {'attr': {'class': 'form-select', 'placeholder': 'Auteur'}}) }}
+                {{ form_label(form.author) }}
+            </div>
+        </div>
+        <div class="col-md-6">
+             <div class="form-floating mb-3">
+                {{ form_widget(form.genre, {'attr': {'class': 'form-select', 'placeholder': 'Genre'}}) }}
+                {{ form_label(form.genre) }}
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+             <div class="form-floating mb-3">
+                {{ form_widget(form.availableCopies, {'attr': {'class': 'form-control', 'placeholder': 'Stock'}}) }}
+                {{ form_label(form.availableCopies) }}
+            </div>
+        </div>
+        <div class="col-md-4">
+             <div class="form-floating mb-3">
+                {{ form_widget(form.publicationDate, {'attr': {'class': 'form-control', 'placeholder': 'Date'}}) }}
+                {{ form_label(form.publicationDate) }}
+            </div>
+        </div>
+
+        <div class="col-12">
+             <div class="form-floating mb-3">
+                {{ form_widget(form.description, {'attr': {'class': 'form-control', 'style': 'height: 150px', 'placeholder': 'Description'}}) }}
+                {{ form_label(form.description) }}
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end gap-2 mt-4">
+        <a href="{{ path('app_admin_book_index') }}" class="btn btn-light rounded-pill px-4">Annuler</a>
+        <button class="btn btn-primary rounded-pill px-4">{{ button_label|default('Sauvegarder') }}</button>
+    </div>
+
+{{ form_end(form) }}

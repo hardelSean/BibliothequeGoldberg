@@ -1,0 +1,96 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catalogue - Bibliothèque Goldberg{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white sticky-top" style="top: 100px;">
+                <h5 class="fw-bold mb-3 px-2">📂 Genres</h5>
+                <div class="d-flex flex-column gap-2">
+                    <a href="{{ path('app_catalog_index') }}" 
+                       class="btn text-start {{ currentGenre is null ? 'btn-primary' : 'btn-light' }} rounded-3">
+                        📚 Tous les livres
+                    </a>
+                    {% for genre in genres %}
+                        <a href="{{ path('app_catalog_index', {'genre': genre.id}) }}" 
+                           class="btn text-start {{ currentGenre == genre.id ? 'btn-primary' : 'btn-light' }} rounded-3 btn-hover-effect">
+                            {{ genre.name }}
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+                <div>
+                    <h2 class="fw-bold mb-0">Catalogue</h2>
+                    <span class="text-muted small">{{ books|length }} résultats trouvés</span>
+                </div>
+
+                <form action="{{ path('app_catalog_index') }}" method="get" class="d-flex flex-grow-1 ms-md-5" style="max-width: 400px;">
+                    <div class="input-group shadow-sm rounded-pill overflow-hidden bg-white">
+                        <span class="input-group-text bg-white border-0 ps-3">
+                            <i class="fa-solid fa-magnifying-glass text-muted"></i>
+                        </span>
+                        <input type="search" 
+                               name="q" 
+                               class="form-control border-0 shadow-none" 
+                               placeholder="Rechercher un titre, un auteur..." 
+                               value="{{ app.request.query.get('q') }}">
+                        <button class="btn btn-primary px-4 fw-bold" type="submit">Go</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="row g-4">
+                {% for book in books %}
+                    <div class="col-md-6 col-xl-4">
+                        <div class="card card-book h-100 border-0 shadow-sm">
+                            <div class="bg-light d-flex align-items-center justify-content-center position-relative" style="height: 200px; background: linear-gradient(135deg, #eef2f3 0%, #e2e8f0 100%);">
+                                <i class="fa-solid fa-book-open fa-3x text-secondary opacity-25"></i>
+                                
+                                <div class="position-absolute top-0 end-0 m-3">
+                                    {% if book.availableCopies > 0 %}
+                                        <span class="badge bg-success bg-opacity-75 rounded-pill shadow-sm">Dispo</span>
+                                    {% else %}
+                                        <span class="badge bg-danger bg-opacity-75 rounded-pill shadow-sm">Indisponible</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="card-body d-flex flex-column">
+                                <div class="mb-2">
+                                    <span class="badge-genre">{{ book.genre.name|default('Général') }}</span>
+                                </div>
+                                <h5 class="card-title fw-bold text-truncate">{{ book.title }}</h5>
+                                <p class="text-muted small mb-3">{{ book.author.fullName|default('Auteur inconnu') }}</p>
+                                
+                                <div class="mt-auto">
+                                    <a href="{{ path('app_catalog_show', {'id': book.id}) }}" class="btn btn-outline-primary w-100 rounded-pill">
+                                        Voir détails
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="col-12 text-center py-5">
+                        <div class="p-5 bg-light rounded-4">
+                            <i class="fa-solid fa-magnifying-glass-minus fa-3x text-muted mb-3"></i>
+                            <h4>Aucun livre trouvé</h4>
+                            <p class="text-muted">Essayez de modifier votre recherche ou de sélectionner un autre genre.</p>
+                            <a href="{{ path('app_catalog_index') }}" class="btn btn-primary rounded-pill px-4">
+                                Voir tout le catalogue
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,111 @@
+<nav class="navbar navbar-expand-lg fixed-top navbar-glass">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{{ path('app_home') }}">
+            <i class="fa-solid fa-book-open-reader me-2 text-primary"></i>Goldberg<span class="text-primary">Library</span>
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="fa-solid fa-bars"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            
+            <ul class="navbar-nav ms-4">
+                <li class="nav-item">
+                    <a class="nav-link {{ app.request.get('_route') starts with 'app_catalog' ? 'active' : '' }}" 
+                       href="{{ path('app_catalog_index') }}">
+                       Catalogue
+                    </a>
+                </li>
+
+                {% if app.user and is_granted('ROLE_ADHERENT') %}
+                    <li class="nav-item">
+                        <a class="nav-link {{ app.request.get('_route') == 'app_account_dashboard' ? 'active' : '' }}" 
+                           href="{{ path('app_account_dashboard') }}">
+                           Mon Espace
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ app.request.get('_route') == 'app_account_loans' ? 'active' : '' }}" 
+                           href="{{ path('app_account_loans') }}">
+                           Mes Emprunts
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ app.request.get('_route') == 'app_account_favorites' ? 'active' : '' }}" 
+                           href="{{ path('app_account_favorites') }}">
+                           Favoris
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if app.user and is_granted('ROLE_ADMIN') %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link badge-admin dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fa-solid fa-shield-halved me-1"></i>Administration
+                        </a>
+                        <ul class="dropdown-menu border-0 shadow-sm">
+                            <li><h6 class="dropdown-header">Tableau de bord</h6></li>
+                            <li>
+                                <a class="dropdown-item" href="{{ path('app_admin_dashboard') }}">Vue d'ensemble</a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Gestion Contenu</h6></li>
+                            <li><a class="dropdown-item" href="{{ path('app_book_new') }}">Ajouter un livre</a></li>
+                            <li><a class="dropdown-item" href="{{ path('app_admin_author_index') }}">Gérer les Auteurs</a></li>
+                            <li><a class="dropdown-item" href="{{ path('app_admin_genre_index') }}">Gérer les Genres</a></li>
+                        </ul>
+                    </li>
+                {% endif %}
+            </ul>
+
+            <form class="d-none d-lg-flex ms-auto me-3" action="{{ path('app_catalog_index') }}" method="get">
+                <div class="input-group">
+                    <input class="form-control rounded-pill border-0 bg-light py-2 px-3" 
+                        style="width: 200px; font-size: 0.9rem;"
+                        type="search" 
+                        name="q" 
+                        placeholder="Rechercher..." 
+                        aria-label="Search">
+                </div>
+            </form>
+
+            <ul class="navbar-nav ms-auto align-items-center gap-2">
+                {% if app.user %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle user-profile" href="#" role="button" data-bs-toggle="dropdown">
+                            <div class="avatar-circle">{{ app.user.firstName|first|upper }}</div>
+                            <span>{{ app.user.firstName }}</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm">
+                            <li>
+                                <div class="px-3 py-2 text-muted small">
+                                    Connecté en tant que<br>
+                                    <strong>{{ app.user.email }}</strong>
+                                </div>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="{{ path('app_account_profile') }}">
+                                    <i class="fa-solid fa-user me-2 text-primary"></i>Mon Profil
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ path('app_logout') }}">
+                                    <i class="fa-solid fa-right-from-bracket me-2 text-danger"></i>Déconnexion
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="btn btn-outline-primary rounded-pill px-4" href="{{ path('app_login') }}">Connexion</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary rounded-pill px-4" href="{{ path('app_register') }}">S'inscrire</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
