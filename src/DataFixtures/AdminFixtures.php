@@ -9,30 +9,23 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class AdminFixtures extends Fixture
 {
-    private UserPasswordHasherInterface $passwordHasher;
-
-    public function __construct(UserPasswordHasherInterface $passwordHasher)
+    public function __construct(private UserPasswordHasherInterface $passwordHasher)
     {
-        $this->passwordHasher = $passwordHasher;
     }
 
     public function load(ObjectManager $manager): void
     {
-        // Créer l'administrateur
+        // Création d'un super admin
         $admin = new User();
-        $admin->setFirstName('admin');
-        $admin->setLastName('admin');
-        $admin->setEmail('admin@gmail.com');
+        $admin->setFirstName('Jean');
+        $admin->setLastName('Bibliothécaire');
+        $admin->setEmail('admin@bibliotheque.com');
         $admin->setRoles(['ROLE_ADMIN']);
 
-        // Hasher le mot de passe
-        $hashedPassword = $this->passwordHasher->hashPassword($admin, 'admin');
-        $admin->setPassword($hashedPassword);
+        $hash = $this->passwordHasher->hashPassword($admin, 'admin123');
+        $admin->setPassword($hash);
 
         $manager->persist($admin);
-        
-        // Optionnel : ajouter une référence pour d'autres fixtures
-        $this->addReference('admin_user', $admin);
 
         $manager->flush();
     }

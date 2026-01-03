@@ -1,0 +1,33 @@
+services:
+  # Le serveur Web + PHP
+  web:
+    image: webdevops/php-apache:8.2 # ⚠️ Mets :7.4 si ton projet est vieux !
+    ports:
+      - "8000:80"
+    volumes:
+      - ./:/app
+    environment:
+      - WEB_DOCUMENT_ROOT=/app/public
+      - PHP_DATE_TIMEZONE=Europe/Paris
+    depends_on:
+      - db
+
+  # La Base de Données
+  db:
+    image: mariadb:10.6
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: symfony_project
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+
+  # Interface graphique pour voir la BDD (http://localhost:8080)
+  adminer:
+    image: adminer
+    ports:
+      - "8080:8080"
+
+volumes:
+  db_data:

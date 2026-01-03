@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\UserRepository;
+use App\Entity\Loan;
+use App\Entity\Book; // <--- Import ajouté car utilisé dans la relation ManyToMany
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -22,6 +24,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 180)]
     private ?string $firstName = null;
 
+    #[ORM\Column(length: 255)]
+    private ?string $lastName = null;
+
+    #[ORM\Column(length: 255, unique: true)]
+    private ?string $email = null;
+
     /**
      * @var list<string> The user roles
      */
@@ -34,28 +42,22 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?string $password = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $lastName = null;
-
-    #[ORM\Column(length: 255, unique: true)]
-    private ?string $email = null;
-
     /**
-     * @var Collection<int, Emprunt>
+     * @var Collection<int, Loan>
      */
-    #[ORM\OneToMany(targetEntity: Emprunt::class, mappedBy: 'adherent')]
-    private Collection $emprunts;
+    #[ORM\OneToMany(targetEntity: Loan::class, mappedBy: 'borrower')]
+    private Collection $loans;
 
     /**
      * @var Collection<int, Book>
      */
-    #[ORM\ManyToMany(targetEntity: Book::class, inversedBy: 'usersWhoFavorited')]
-    private Collection $favoris;
+    #[ORM\ManyToMany(targetEntity: Book::class, inversedBy: 'favoritedBy')]
+    private Collection $favorites;
 
     public function __construct()
     {
-        $this->emprunts = new ArrayCollection();
-        $this->favoris = new ArrayCollection();
+        $this->loans = new ArrayCollection();
+        $this->favorites = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -75,30 +77,51 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
+    public function getLastName(): ?string
+    {
+        return $this->lastName;
+    }
+
+    public function setLastName(string $lastName): static
+    {
+        $this->lastName = $lastName;
+
+        return $this;
+    }
+
+    public function getEmail(): ?string
+    {
+        return $this->email;
+    }
+
+    public function setEmail(string $email): static
+    {
+        $this->email = $email;
+
+        return $this;
+    }
+
     /**
      * A visual identifier that represents this user.
-     *
      * @see UserInterface
      */
     public function getUserIdentifier(): string
     {
-        return (string) $this->email; // utiliser email comme identifiant
+        return (string) $this->email;
     }
 
     /**
      * @see UserInterface
-     *
      * @return list<string>
      */
     public function getRoles(): array
     {
         $roles = $this->roles;
-        
         // Si l'utilisateur n'a aucun rôle spécifique, on lui donne ROLE_ADHERENT par défaut
         if (empty($roles)) {
             $roles[] = 'ROLE_ADHERENT';
         }
-        
+
         return array_unique($roles);
     }
 
@@ -135,81 +158,71 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         // Clear temporary sensitive data if any
     }
 
-    public function getLastName(): ?string
-    {
-        return $this->lastName;
-    }
-
-    public function setLastName(string $lastName): static
-    {
-        $this->lastName = $lastName;
-
-        return $this;
-    }
-
-    public function getEmail(): ?string
-    {
-        return $this->email;
-    }
-
-    public function setEmail(string $email): static
-    {
-        $this->email = $email;
-
-        return $this;
-    }
+    // --- GESTION DES EMPRUNTS (LOANS) ---
 
     /**
-     * @return Collection<int, Emprunt>
+     * @return Collection<int, Loan>
      */
-    public function getEmprunts(): Collection
+    public function getLoans(): Collection
     {
-        return $this->emprunts;
+        return $this->loans;
     }
 
-    public function addEmprunt(Emprunt $emprunt): static
+    public function addLoan(Loan $loan): static
     {
-        if (!$this->emprunts->contains($emprunt)) {
-            $this->emprunts->add($emprunt);
-            $emprunt->setAdherent($this);
+        if (!$this->loans->contains($loan)) {
+            $this->loans->add($loan);
+            $loan->setBorrower($this);
         }
 
         return $this;
     }
 
-    public function removeEmprunt(Emprunt $emprunt): static
+    public function removeLoan(Loan $loan): static
     {
-        if ($this->emprunts->removeElement($emprunt)) {
+        if ($this->loans->removeElement($loan)) {
             // set the owning side to null (unless already changed)
-            if ($emprunt->getAdherent() === $this) {
-                $emprunt->setAdherent(null);
+            if ($loan->getBorrower() === $this) {
+                $loan->setBorrower(null);
             }
         }
 
         return $this;
     }
 
+    // --- GESTION DES FAVORIS (FAVORITES) ---
+
     /**
      * @return Collection<int, Book>
      */
-    public function getFavoris(): Collection
+    public function getFavorites(): Collection
     {
-        return $this->favoris;
+        return $this->favorites;
     }
 
-    public function addFavori(Book $favori): static
+    public function addFavorite(Book $favorite): static
     {
-        if (!$this->favoris->contains($favori)) {
-            $this->favoris->add($favori);
+        if (!$this->favorites->contains($favorite)) {
+            $this->favorites->add($favorite);
+            // Cette ligne synchronise l'autre côté de la relation (Book)
+            $favorite->addFavoritedBy($this);
         }
 
         return $this;
     }
 
-    public function removeFavori(Book $favori): static
+    public function removeFavorite(Book $favorite): static
     {
-        $this->favoris->removeElement($favori);
+        if ($this->favorites->removeElement($favorite)) {
+            $favorite->removeFavoritedBy($this);
+        }
 
         return $this;
+    }
+
+    // --- PETIT UTILITAIRE PRATIQUE ---
+    public function getFullName(): string
+    {
+        return $this->firstName . ' ' . $this->lastName;
     }
 }

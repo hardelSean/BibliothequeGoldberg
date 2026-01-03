@@ -5,7 +5,6 @@ namespace App\Entity;
 use App\Repository\BookRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
-use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: BookRepository::class)]
@@ -17,16 +16,16 @@ class Book
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $titre = null;
+    private ?string $title = null;
 
     #[ORM\Column(type: 'datetime')]
-    private ?\DateTime $datePublication = null;
+    private ?\DateTime $publicationDate = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $ISBN = null;
+    #[ORM\Column(length: 255, unique: true)]
+    private ?string $isbn = null;
 
     #[ORM\Column]
-    private ?int $nbExemplairesDispo = null;
+    private ?int $availableCopies = null;
 
     #[ORM\ManyToOne(inversedBy: 'books')]
     #[ORM\JoinColumn(nullable: false)]
@@ -36,22 +35,16 @@ class Book
     #[ORM\JoinColumn(nullable: false)]
     private ?Author $author = null;
 
-    /**
-     * @var Collection<int, Emprunt>
-     */
-    #[ORM\OneToMany(targetEntity: Emprunt::class, mappedBy: 'livre')]
-    private Collection $emprunts;
+    #[ORM\OneToMany(targetEntity: Loan::class, mappedBy: 'book')]
+    private Collection $loans;
 
-    /**
-     * @var Collection<int, User>
-     */
-    #[ORM\ManyToMany(targetEntity: User::class, mappedBy: 'favoris')]
-    private Collection $usersWhoFavorited;
+    #[ORM\ManyToMany(targetEntity: User::class, mappedBy: 'favorites')]
+    private Collection $favoritedBy;
 
     public function __construct()
     {
-        $this->emprunts = new ArrayCollection();
-        $this->usersWhoFavorited = new ArrayCollection();
+        $this->loans = new ArrayCollection();
+        $this->favoritedBy = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -59,51 +52,47 @@ class Book
         return $this->id;
     }
 
-    public function gettitre(): ?string
+    public function getTitle(): ?string
     {
-        return $this->titre;
+        return $this->title;
     }
 
-    public function settitre(string $titre): static
+    public function setTitle(string $title): static
     {
-        $this->titre = $titre;
-
+        $this->title = $title;
         return $this;
     }
 
-    public function getDatePublication(): ?\DateTime
+    public function getPublicationDate(): ?\DateTime
     {
-        return $this->datePublication;
+        return $this->publicationDate;
     }
 
-    public function setDatePublication(\DateTime $datePublication): static
+    public function setPublicationDate(\DateTime $publicationDate): static
     {
-        $this->datePublication = $datePublication;
-
+        $this->publicationDate = $publicationDate;
         return $this;
     }
 
-    public function getISBN(): ?string
+    public function getIsbn(): ?string
     {
-        return $this->ISBN;
+        return $this->isbn;
     }
 
-    public function setISBN(string $ISBN): static
+    public function setIsbn(string $isbn): static
     {
-        $this->ISBN = $ISBN;
-
+        $this->isbn = $isbn;
         return $this;
     }
 
-    public function getnbExemplairesDispo(): ?int
+    public function getAvailableCopies(): ?int
     {
-        return $this->nbExemplairesDispo;
+        return $this->availableCopies;
     }
 
-    public function setnbExemplairesDispo(int $nbExemplairesDispo): static
+    public function setAvailableCopies(int $availableCopies): static
     {
-        $this->nbExemplairesDispo = $nbExemplairesDispo;
-
+        $this->availableCopies = $availableCopies;
         return $this;
     }
 
@@ -115,16 +104,7 @@ class Book
     public function setGenre(?Genre $genre): static
     {
         $this->genre = $genre;
-
         return $this;
-    }
-
-    /**
-     * @return Collection<int, Emprunt>
-     */
-    public function getEmprunts(): Collection
-    {
-        return $this->emprunts;
     }
 
     public function getAuthor(): ?Author
@@ -138,52 +118,55 @@ class Book
         return $this;
     }
 
-    public function addEmprunt(Emprunt $emprunt): static
+    /**
+     * @return Collection<int, Loan>
+     */
+    public function getLoans(): Collection
     {
-        if (!$this->emprunts->contains($emprunt)) {
-            $this->emprunts->add($emprunt);
-            $emprunt->setLivre($this);
-        }
+        return $this->loans;
+    }
 
+    public function addLoan(Loan $loan): static
+    {
+        if (!$this->loans->contains($loan)) {
+            $this->loans->add($loan);
+            $loan->setBook($this);
+        }
         return $this;
     }
 
-    public function removeEmprunt(Emprunt $emprunt): static
+    public function removeLoan(Loan $loan): static
     {
-        if ($this->emprunts->removeElement($emprunt)) {
-            // set the owning side to null (unless already changed)
-            if ($emprunt->getLivre() === $this) {
-                $emprunt->setLivre(null);
+        if ($this->loans->removeElement($loan)) {
+            if ($loan->getBook() === $this) {
+                $loan->setBook(null);
             }
         }
-
         return $this;
     }
 
     /**
      * @return Collection<int, User>
      */
-    public function getUsersWhoFavorited(): Collection
+    public function getFavoritedBy(): Collection
     {
-        return $this->usersWhoFavorited;
+        return $this->favoritedBy;
     }
 
-    public function addUsersWhoFavorited(User $usersWhoFavorited): static
+    public function addFavoritedBy(User $user): static
     {
-        if (!$this->usersWhoFavorited->contains($usersWhoFavorited)) {
-            $this->usersWhoFavorited->add($usersWhoFavorited);
-            $usersWhoFavorited->addFavori($this);
+        if (!$this->favoritedBy->contains($user)) {
+            $this->favoritedBy->add($user);
+            $user->addFavorite($this);
         }
-
         return $this;
     }
 
-    public function removeUsersWhoFavorited(User $usersWhoFavorited): static
+    public function removeFavoritedBy(User $user): static
     {
-        if ($this->usersWhoFavorited->removeElement($usersWhoFavorited)) {
-            $usersWhoFavorited->removeFavori($this);
+        if ($this->favoritedBy->removeElement($user)) {
+            $user->removeFavorite($this);
         }
-
         return $this;
     }
 }

@@ -14,7 +14,7 @@ class GenreFixtures extends Fixture
 
         foreach ($genres as $nom) {
             $genre = new Genre();
-            $genre->setNom($nom);
+            $genre->setName($nom);
             $manager->persist($genre);
 
             // Utiliser le même format de clé que dans LivreFixtures
