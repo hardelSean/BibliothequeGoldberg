@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Page introuvable - Bibliothèque Goldberg{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center align-items-center" style="min-height: 60vh;">
+        <div class="col-md-6 text-center">
+            
+            <div class="mb-4 position-relative">
+                <i class="fa-solid fa-file-circle-question fa-6x text-primary opacity-25"></i>
+                <div class="position-absolute top-50 start-50 translate-middle">
+                    <span class="display-1 fw-bold text-dark">404</span>
+                </div>
+            </div>
+
+            <h2 class="fw-bold mb-3">Oups ! Vous semblez perdu...</h2>
+            
+            <p class="lead text-muted mb-5">
+                La page que vous cherchez a peut-être été déplacée, supprimée, 
+                ou alors elle a été empruntée par un autre lecteur !
+            </p>
+
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{{ path('app_home') }}" class="btn btn-outline-secondary rounded-pill px-4">
+                    <i class="fa-solid fa-home me-2"></i>Accueil
+                </a>
+                <a href="{{ path('app_catalog_index') }}" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                    <i class="fa-solid fa-compass me-2"></i>Retour au catalogue
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
