@@ -21,6 +21,9 @@ class Author
     #[ORM\Column(length: 255)]
     private ?string $lastName = null;
 
+    #[ORM\Column(type: 'text', nullable: true)]
+    private ?string $biography = null;
+
     /**
      * @var Collection<int, Book>
      */
@@ -58,6 +61,18 @@ class Author
     public function setLastName(string $lastName): static
     {
         $this->lastName = $lastName;
+
+        return $this;
+    }
+
+    public function getBiography(): ?string
+    {
+        return $this->biography;
+    }
+
+    public function setBiography(?string $biography): static
+    {
+        $this->biography = $biography;
 
         return $this;
     }

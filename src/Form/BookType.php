@@ -13,6 +13,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Vich\UploaderBundle\Form\Type\VichImageType;
 
 class BookType extends AbstractType
 {
@@ -37,6 +38,13 @@ class BookType extends AbstractType
                 'class' => Genre::class,
                 'choice_label' => 'name',
                 'label' => 'Genre'
+            ])
+            ->add('imageFile', VichImageType::class, [
+                'required' => false,
+                'label' => 'Couverture personnalisée (Optionnel)',
+                'allow_delete' => true,
+                'download_uri' => false,
+                'image_uri' => true,
             ])
         ;
     }

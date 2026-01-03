@@ -50,14 +50,42 @@
                 {% for book in books %}
                     <div class="col-md-6 col-xl-4">
                         <div class="card card-book h-100 border-0 shadow-sm">
-                            <div class="bg-light d-flex align-items-center justify-content-center position-relative" style="height: 200px; background: linear-gradient(135deg, #eef2f3 0%, #e2e8f0 100%);">
-                                <i class="fa-solid fa-book-open fa-3x text-secondary opacity-25"></i>
-                                
-                                <div class="position-absolute top-0 end-0 m-3">
+                            
+                            <div class="card-img-top position-relative overflow-hidden d-flex align-items-center justify-content-center p-3" 
+                                 style="height: 280px; background-color: #f1f5f9;">
+                            
+                                {% if book.imageName %}
+                                    <img src="{{ vich_uploader_asset(book, 'imageFile') }}" 
+                                        alt="{{ book.title }}" 
+                                        class="shadow-sm rounded-1"
+                                        style="max-height: 100%; max-width: 100%; object-fit: contain;">
+
+                                {% elseif book.isbn %}
+                                    <img src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-L.jpg?default=false"
+                                        alt="{{ book.title }}" 
+                                        class="shadow-sm rounded-1"
+                                        style="max-height: 100%; max-width: 100%; object-fit: contain;"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"> 
+                                    
+                                    <div style="display: none;" class="text-center text-muted">
+                                        <i class="fa-solid fa-image fa-3x opacity-25 mb-2"></i>
+                                        <p class="small m-0">Indisponible</p>
+                                    </div>
+
+                                {% else %}
+                                    <div class="d-flex align-items-center justify-content-center h-100 w-100 text-secondary">
+                                        <div class="text-center">
+                                            <i class="fa-solid fa-book-open fa-3x mb-2 opacity-25"></i>
+                                            <p class="small m-0">Pas de visuel</p>
+                                        </div>
+                                    </div>
+                                {% endif %}
+
+                                <div class="position-absolute top-0 end-0 m-2">
                                     {% if book.availableCopies > 0 %}
-                                        <span class="badge bg-success bg-opacity-75 rounded-pill shadow-sm">Dispo</span>
+                                        <span class="badge bg-success shadow-sm">Dispo</span>
                                     {% else %}
-                                        <span class="badge bg-danger bg-opacity-75 rounded-pill shadow-sm">Indisponible</span>
+                                        <span class="badge bg-danger shadow-sm">Indispo</span>
                                     {% endif %}
                                 </div>
                             </div>
@@ -66,7 +94,7 @@
                                 <div class="mb-2">
                                     <span class="badge-genre">{{ book.genre.name|default('Général') }}</span>
                                 </div>
-                                <h5 class="card-title fw-bold text-truncate">{{ book.title }}</h5>
+                                <h5 class="card-title fw-bold text-truncate" title="{{ book.title }}">{{ book.title }}</h5>
                                 <p class="text-muted small mb-3">{{ book.author.fullName|default('Auteur inconnu') }}</p>
                                 
                                 <div class="mt-auto">

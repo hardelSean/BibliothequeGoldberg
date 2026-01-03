@@ -10,11 +10,48 @@
 
     <div class="card border-0 shadow-lg rounded-4 overflow-hidden bg-white">
         <div class="row g-0">
-            <div class="col-md-5 bg-light d-flex align-items-center justify-content-center p-5" 
-                 style="min-height: 400px; background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%);">
-                <div class="text-center">
-                    <i class="fa-solid fa-book fa-6x text-secondary opacity-50 mb-3"></i>
+            
+            <div class="col-md-5 bg-light d-flex align-items-center justify-content-center p-0 position-relative" 
+                 style="min-height: 500px; background-color: #f1f5f9;">
+                
+                {# Petit effet visuel : un fond flouté de l'image derrière pour remplir le vide #}
+                {% if book.imageName or book.isbn %}
+                    <div class="position-absolute w-100 h-100" 
+                         style="background-image: url('{{ book.imageName ? vich_uploader_asset(book, 'imageFile') : 'https://covers.openlibrary.org/b/isbn/' ~ book.isbn ~ '-L.jpg' }}'); 
+                                background-size: cover; background-position: center; filter: blur(20px); opacity: 0.15;">
                     </div>
+                {% endif %}
+
+                <div class="position-relative z-1 p-4 text-center w-100 h-100 d-flex align-items-center justify-content-center">
+                    
+                    {# 1. Image Uploadée #}
+                    {% if book.imageName %}
+                        <img src="{{ vich_uploader_asset(book, 'imageFile') }}" 
+                             alt="{{ book.title }}" 
+                             class="shadow-lg rounded-3"
+                             style="max-height: 400px; max-width: 100%; width: auto; object-fit: contain;">
+
+                    {# 2. Image Open Library (Grand Format) #}
+                    {% elseif book.isbn %}
+                        <img src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-L.jpg?default=false" 
+                             alt="{{ book.title }}" 
+                             class="shadow-lg rounded-3"
+                             style="max-height: 400px; max-width: 100%; width: auto; object-fit: contain;"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        
+                        {# Fallback si OpenLibrary ne trouve pas #}
+                        <div style="display: none;" class="text-center">
+                            <i class="fa-solid fa-book fa-5x text-secondary opacity-25 mb-3"></i>
+                            <p class="text-muted small">Couverture indisponible</p>
+                        </div>
+
+                    {# 3. Défaut #}
+                    {% else %}
+                        <div class="text-center">
+                            <i class="fa-solid fa-book fa-6x text-secondary opacity-25 mb-3"></i>
+                        </div>
+                    {% endif %}
+                </div>
             </div>
 
             <div class="col-md-7">
@@ -50,13 +87,13 @@
                             {% endif %}
                         {% else %}
                             <a href="{{ path('app_login') }}" class="btn btn-outline-primary btn-lg rounded-pill px-5">
-                                Se connecter pour emprunter
+                                Se connecter
                             </a>
                         {% endif %}
                         
                         <a href="{{ path('app_book_favorite', {'id': book.id}) }}" 
                             class="btn btn-outline-secondary btn-lg rounded-circle icon-box {{ app.user and book in app.user.favorites ? 'bg-danger text-white border-danger' : '' }}">
-                            <i class="{{ app.user and book in app.user.favorites ? 'fa-solid' : 'fa-regular' }} fa-heart"></i>
+                            <i class="{{ app.user and book in app.user.favorites ? 'fa-solid' : 'fa-heart' }}"></i>
                         </a>
                     </div>
 
