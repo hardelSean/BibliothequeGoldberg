@@ -1,14 +1,21 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Nouveau Livre{% endblock %}
+{% block title %}Nouveau Genre{% endblock %}
 
 {% block body %}
 <div class="container py-5">
     <div class="row justify-content-center">
-        <div class="col-lg-8">
+        <div class="col-lg-6">
             <div class="card border-0 shadow-sm rounded-4 p-4">
-                <h3 class="fw-bold mb-4">Ajouter un livre</h3>
-                {% include 'admin/book/_form.html.twig' %}
+                <div class="text-center mb-4">
+                    <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex p-3 mb-3">
+                        <i class="fa-solid fa-tags fa-2x"></i>
+                    </div>
+                    <h3 class="fw-bold">Ajouter un Genre</h3>
+                    <p class="text-muted">Créez une nouvelle catégorie pour classer vos livres.</p>
+                </div>
+
+                {% include 'admin/genre/_form.html.twig' %}
             </div>
         </div>
     </div>

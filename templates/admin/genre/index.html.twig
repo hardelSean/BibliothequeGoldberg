@@ -1,13 +1,13 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Gestion des Livres{% endblock %}
+{% block title %}Gestion des Genres{% endblock %}
 
 {% block body %}
 <div class="container py-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="fw-bold">📚 Gestion des Livres</h2>
-        <a href="{{ path('app_book_new') }}" class="btn btn-primary rounded-pill shadow-sm">
-            <i class="fa-solid fa-plus me-2"></i>Ajouter
+        <h2 class="fw-bold">🏷️ Gestion des Genres</h2>
+        <a href="{{ path('app_admin_genre_new') }}" class="btn btn-primary rounded-pill shadow-sm">
+            <i class="fa-solid fa-plus me-2"></i>Nouveau Genre
         </a>
     </div>
 
@@ -17,35 +17,29 @@
                 <thead class="bg-light">
                     <tr>
                         <th class="py-3 ps-4">ID</th>
-                        <th class="py-3">Titre</th>
-                        <th class="py-3">Auteur</th>
-                        <th class="py-3">Genre</th>
-                        <th class="py-3 text-center">Stock</th>
+                        <th class="py-3">Nom du Genre</th>
+                        <th class="py-3 text-center">Livres associés</th>
                         <th class="py-3 text-end pe-4">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {% for book in books %}
+                    {# C'EST ICI QUE TU AVAIS 'for book in books' #}
+                    {% for genre in genres %}
                         <tr>
-                            <td class="ps-4 text-muted">#{{ book.id }}</td>
-                            <td class="fw-bold">{{ book.title }}</td>
-                            <td>{{ book.author.fullName|default('-') }}</td>
-                            <td>
-                                <span class="badge bg-light text-dark border">{{ book.genre.name|default('Non classé') }}</span>
-                            </td>
+                            <td class="ps-4 text-muted">#{{ genre.id }}</td>
+                            <td class="fw-bold fs-5">{{ genre.name }}</td>
                             <td class="text-center">
-                                {% if book.availableCopies > 0 %}
-                                    <span class="badge bg-success bg-opacity-10 text-success">{{ book.availableCopies }}</span>
-                                {% else %}
-                                    <span class="badge bg-danger bg-opacity-10 text-danger">0</span>
-                                {% endif %}
+                                <span class="badge bg-secondary bg-opacity-10 text-secondary rounded-pill px-3">
+                                    {{ genre.books|length }} livre(s)
+                                </span>
                             </td>
                             <td class="text-end pe-4">
-                                <a href="{{ path('app_book_edit', {'id': book.id}) }}" class="btn btn-sm btn-light text-primary rounded-circle" title="Modifier">
+                                <a href="{{ path('app_admin_genre_edit', {'id': genre.id}) }}" class="btn btn-sm btn-light text-primary rounded-circle" title="Modifier">
                                     <i class="fa-solid fa-pen"></i>
                                 </a>
-                                <form method="post" action="{{ path('app_book_delete', {'id': book.id}) }}" class="d-inline-block" onsubmit="return confirm('Êtes-vous sûr ?');">
-                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ book.id) }}">
+                                
+                                <form method="post" action="{{ path('app_admin_genre_delete', {'id': genre.id}) }}" class="d-inline-block" onsubmit="return confirm('Supprimer ce genre ? Attention si des livres y sont liés !');">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ genre.id) }}">
                                     <button class="btn btn-sm btn-light text-danger rounded-circle">
                                         <i class="fa-solid fa-trash"></i>
                                     </button>
@@ -54,7 +48,7 @@
                         </tr>
                     {% else %}
                         <tr>
-                            <td colspan="6" class="text-center py-5 text-muted">Aucun livre trouvé.</td>
+                            <td colspan="4" class="text-center py-5 text-muted">Aucun genre trouvé.</td>
                         </tr>
                     {% endfor %}
                 </tbody>
