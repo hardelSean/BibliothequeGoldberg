@@ -1,0 +1,12 @@
+vich_uploader:
+    db_driver: orm
+
+    mappings:
+        book_covers:
+            uri_prefix: /images/books
+            upload_destination: '%kernel.project_dir%/public/images/books'
+            namer: Vich\UploaderBundle\Naming\SmartUniqueNamer
+            # Si on supprime le livre, on supprime l'image ? Oui !
+            delete_on_remove: true
+            # Si on change l'image, on supprime l'ancienne ? Oui !
+            delete_on_update: true
